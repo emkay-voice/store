@@ -224,8 +224,8 @@ function hero(f) {
 
 /** The Emkay Dev box: folded away, for those who want to look at or change
  * the skill – Open in Emkay Blocks (the skill as blocks, emkay-voice/blocks#8),
- * Open in Emkay Code (the repository in VS Code for the Web, which offers to
- * fork on the first save), and View on GitHub – how newcomers learn from real
+ * Open in Emkay Code (code.emkay.ai: your own copy in VS Code for the Web,
+ * no account – emkay-voice/code#5), and View on GitHub – how newcomers learn from real
  * skills (emkay-voice/store#2, emkay-voice/dev#4). Blocks opens in the Blocks
  * tab you have (target emkay-blocks, #open=: not loaded again, its Emkay kept
  * – emkay-voice/blocks#21). Blocks only for skills, not
@@ -241,7 +241,7 @@ function devBox(s) {
     <p><a class="code-btn" href="https://blocks.emkay.ai/#open=${repo}&amp;lang=${encodeURIComponent(lang)}" target="emkay-blocks">${esc(t("code.blocks"))}</a></p>
     <p class="hint">${esc(t("code.blocks.hint"))}</p>` : "";
   return `<details class="dev"><summary>${esc(t("dev.title"))}</summary>${blocks}
-    <p><a class="code-btn" href="https://vscode.dev/github/${repo}" target="_blank" rel="noopener">${esc(t("code.own"))}</a>
+    <p><a class="code-btn" href="https://code.emkay.ai/?skill=github:${repo}&amp;lang=${encodeURIComponent(lang)}" target="_blank" rel="noopener">${esc(t("code.own"))}</a>
       <a class="code-btn" href="https://github.com/${repo}" target="_blank" rel="noopener">${esc(t("code.github"))}</a></p>
     <p class="hint">${esc(t("code.own.hint"))}</p>
     <p class="hint"><a href="https://dev.emkay.ai/" target="_blank" rel="noopener">${esc(t("dev.more"))}</a></p></details>`;
