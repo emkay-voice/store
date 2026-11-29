@@ -33,11 +33,11 @@
  },
  "skill-homeassistant": {
   "status": "works",
-  "reason": "the settings panel only installs packages named ovos-*",
+  "reason": "not in the store's package index (it was broken before)",
   "panel": false,
   "kind": "skill",
-  "version": "1.4.7",
-  "tested": "2026-11-18"
+  "version": "1.4.8",
+  "tested": "2026-11-29"
  },
  "neon-skill-alerts": {
   "status": "broken",
@@ -258,13 +258,12 @@
   "tested": "2026-11-16"
  },
  "ovos-switchboard-pipeline-plugin": {
-  "status": "works",
-  "reason": "",
-  "note": "placed as ovos-switchboard-classifier-pipeline-plugin; Emkay still answers; it has no examples of its own",
+  "status": "broken",
+  "reason": "does not install: ERROR: scikit-learn has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
   "panel": true,
   "kind": "pipeline",
-  "version": "1.1.2",
-  "tested": "2026-11-18"
+  "version": "1.1.3",
+  "tested": "2026-11-29"
  },
  "ovos-good-manners-pipeline-plugin": {
   "status": "untested",
@@ -411,8 +410,8 @@
   "reason": "",
   "panel": true,
   "kind": "skill",
-  "version": "0.0.8",
-  "tested": "2026-11-19"
+  "version": "0.0.9",
+  "tested": "2026-11-29"
  },
  "ovos-skill-metronome": {
   "status": "works",
@@ -532,11 +531,11 @@
  },
  "ovos-stt-plugin-pocketsphinx": {
   "status": "broken",
-  "reason": "does not install: ERROR: ovos-stt-plugin-pocketsphinx==0.1.1 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
-  "panel": true,
+  "reason": "does not install: ERROR: pocketsphinx>=0.1.3 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "stt",
   "version": "0.1.1",
-  "tested": "2026-11-21"
+  "tested": "2026-11-29"
  },
  "ovos_stt_plugin_wav2vec": {
   "status": "broken",
@@ -612,12 +611,12 @@
   "tested": "2026-11-22"
  },
  "ovos-skill-days-in-history": {
-  "status": "broken",
-  "reason": "does not install: ERROR: wikipedia>=1.4.0 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
-  "panel": true,
+  "status": "works",
+  "reason": "not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "skill",
   "version": "0.3.11",
-  "tested": "2026-11-22"
+  "tested": "2026-11-29"
  },
  "tts-plugin-mozilla_remote": {
   "status": "works",
@@ -747,8 +746,8 @@
   "reason": "",
   "panel": true,
   "kind": "skill",
-  "version": "0.2.0",
-  "tested": "2026-11-24"
+  "version": "0.2.1",
+  "tested": "2026-11-29"
  },
  "ovos-skill-word-of-the-day": {
   "status": "works",
@@ -1038,5 +1037,22 @@
   "kind": "skill",
   "version": "0.0.2",
   "tested": "2026-11-28"
+ },
+ "ovos-skill-diagnostics": {
+  "status": "broken",
+  "reason": "does not install: ERROR: psutil has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.0.8",
+  "tested": "2026-11-29"
+ },
+ "thalovant-skill-custos-fallback": {
+  "status": "works",
+  "reason": "the settings panel does not install this kind of plugin yet",
+  "note": "loads without errors; it has no examples of its own",
+  "panel": false,
+  "kind": "skill",
+  "version": "0.1.6",
+  "tested": "2026-11-29"
  }
 }

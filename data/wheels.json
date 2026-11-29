@@ -16,7 +16,10 @@
   "onnx",
   "orjson>=3.9",
   "sentencepiece>=0.2.0",
-  "sherpa_onnx"
+  "sherpa_onnx",
+  "psutil",
+  "scikit-learn",
+  "pocketsphinx>=0.1.3"
  ],
  "not_pure": {}
 }
