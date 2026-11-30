@@ -794,8 +794,8 @@
   "reason": "",
   "panel": true,
   "kind": "skill",
-  "version": "0.1.0a1",
-  "tested": "2026-11-25"
+  "version": "0.1.0a3",
+  "tested": "2026-11-30"
  },
  "neon-skill-core_ready": {
   "status": "broken",
@@ -807,11 +807,11 @@
  },
  "ovos-skill-opds-books": {
   "status": "broken",
-  "reason": "loads, but it reads standardebooks.org, which does not let a browser read it (CORS)",
-  "panel": true,
+  "reason": "loads, but it reads standardebooks.org, which does not let a browser read it (CORS); not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "skill",
-  "version": "0.1.0a3",
-  "tested": "2026-11-25"
+  "version": "0.1.0a5",
+  "tested": "2026-11-30"
  },
  "ovos-flashrank-reranker-plugin": {
   "status": "broken",
