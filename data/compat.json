@@ -1054,5 +1054,13 @@
   "kind": "skill",
   "version": "0.1.6",
   "tested": "2026-11-29"
+ },
+ "ovos-skill-home": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a1",
+  "tested": "2026-12-01"
  }
 }
