@@ -33,11 +33,11 @@
  },
  "skill-homeassistant": {
   "status": "works",
-  "reason": "the settings panel only installs packages named ovos-*",
+  "reason": "not in the store's package index (it was broken before)",
   "panel": false,
   "kind": "skill",
-  "version": "1.4.7",
-  "tested": "2026-11-18"
+  "version": "1.4.8",
+  "tested": "2026-11-29"
  },
  "neon-skill-alerts": {
   "status": "broken",
@@ -258,13 +258,12 @@
   "tested": "2026-11-16"
  },
  "ovos-switchboard-pipeline-plugin": {
-  "status": "works",
-  "reason": "",
-  "note": "placed as ovos-switchboard-classifier-pipeline-plugin; Emkay still answers; it has no examples of its own",
+  "status": "broken",
+  "reason": "does not install: ERROR: scikit-learn has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
   "panel": true,
   "kind": "pipeline",
-  "version": "1.1.2",
-  "tested": "2026-11-18"
+  "version": "1.1.3",
+  "tested": "2026-11-29"
  },
  "ovos-good-manners-pipeline-plugin": {
   "status": "untested",
@@ -411,8 +410,8 @@
   "reason": "",
   "panel": true,
   "kind": "skill",
-  "version": "0.0.8",
-  "tested": "2026-11-19"
+  "version": "0.0.9",
+  "tested": "2026-11-29"
  },
  "ovos-skill-metronome": {
   "status": "works",
@@ -532,11 +531,11 @@
  },
  "ovos-stt-plugin-pocketsphinx": {
   "status": "broken",
-  "reason": "does not install: ERROR: ovos-stt-plugin-pocketsphinx==0.1.1 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
-  "panel": true,
+  "reason": "does not install: ERROR: pocketsphinx>=0.1.3 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "stt",
   "version": "0.1.1",
-  "tested": "2026-11-21"
+  "tested": "2026-11-29"
  },
  "ovos_stt_plugin_wav2vec": {
   "status": "broken",
@@ -612,12 +611,12 @@
   "tested": "2026-11-22"
  },
  "ovos-skill-days-in-history": {
-  "status": "broken",
-  "reason": "does not install: ERROR: wikipedia>=1.4.0 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
-  "panel": true,
+  "status": "works",
+  "reason": "not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "skill",
   "version": "0.3.11",
-  "tested": "2026-11-22"
+  "tested": "2026-11-29"
  },
  "tts-plugin-mozilla_remote": {
   "status": "works",
@@ -643,5 +642,417 @@
   "kind": "skill",
   "version": "0.1.2",
   "tested": "2026-11-22"
+ },
+ "ovos-skill-dictation": {
+  "status": "broken",
+  "reason": "installs, but does not load: no skill appeared",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.2.21",
+  "tested": "2026-11-23"
+ },
+ "ovos_openai_plugin": {
+  "status": "broken",
+  "reason": "does not work here: requests.exceptions.RequestException: HTTP error: 401 Client Error: for url: https://api.openai.com/v1/chat/completions; the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "lang_detect",
+  "version": "2.0.6",
+  "tested": "2026-11-23"
+ },
+ "ovos-persona": {
+  "status": "works",
+  "reason": "the settings panel does not install this kind of plugin yet",
+  "note": "placed as ovos-persona-pipeline-plugin-high, ovos-persona-pipeline-plugin-medium, ovos-persona-pipeline-plugin-low; Emkay still answers; it has no examples of its own",
+  "panel": false,
+  "kind": "pipeline",
+  "version": "0.7.1",
+  "tested": "2026-11-23"
+ },
+ "ovos-skill-hello-world": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.2.1",
+  "tested": "2026-11-23"
+ },
+ "ovos-skill-ddg": {
+  "status": "broken",
+  "reason": "installs, but does not load: no skill appeared",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.3.7",
+  "tested": "2026-11-23"
+ },
+ "ovos-skill-personal": {
+  "status": "broken",
+  "reason": "installs, but does not load: no skill appeared",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.19",
+  "tested": "2026-11-23"
+ },
+ "ovos-skill-audio-recording": {
+  "status": "broken",
+  "reason": "installs, but does not load: no skill appeared",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.2.7",
+  "tested": "2026-11-23"
+ },
+ "ovos-skill-horoscope-readings": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.5",
+  "tested": "2026-11-23"
+ },
+ "ovos-translate-server-plugin": {
+  "status": "broken",
+  "reason": "does not work here: RuntimeError: All OVOS Translate servers are down!; the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "lang_detect",
+  "version": "0.0.5",
+  "tested": "2026-11-24"
+ },
+ "ovos-skill-speedtest": {
+  "status": "broken",
+  "reason": "installs, but does not load: no skill appeared",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.3.6",
+  "tested": "2026-11-24"
+ },
+ "ovos-skill-wolfie": {
+  "status": "broken",
+  "reason": "installs, but does not load: no skill appeared",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.5.8",
+  "tested": "2026-11-24"
+ },
+ "ovos-skill-white-noise": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.0.3",
+  "tested": "2026-11-24"
+ },
+ "ovos-skill-wiki-offline": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.2.1",
+  "tested": "2026-11-29"
+ },
+ "ovos-skill-word-of-the-day": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.2.5",
+  "tested": "2026-11-24"
+ },
+ "ovos-skill-color-picker": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.0.7",
+  "tested": "2026-11-24"
+ },
+ "ovos-skill-ip": {
+  "status": "broken",
+  "reason": "installs, but does not load: no skill appeared",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.2.8",
+  "tested": "2026-11-24"
+ },
+ "thalovant-skill-interaction-modes": {
+  "status": "works",
+  "reason": "the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "skill",
+  "version": "0.1.12",
+  "tested": "2026-11-25"
+ },
+ "ovos-skill-fuster-quotes": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.0.4",
+  "tested": "2026-11-25"
+ },
+ "ovos-skill-music-teacher": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a3",
+  "tested": "2026-11-30"
+ },
+ "neon-skill-core_ready": {
+  "status": "broken",
+  "reason": "does not install: ERROR: No matching distribution found for ovos-workshop>=0.0.12,~=0.0; the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "skill",
+  "version": "0.3.0",
+  "tested": "2026-11-25"
+ },
+ "ovos-skill-opds-books": {
+  "status": "broken",
+  "reason": "loads, but it reads standardebooks.org, which does not let a browser read it (CORS); not in the store's package index (it was broken before)",
+  "panel": false,
+  "kind": "skill",
+  "version": "0.1.0a5",
+  "tested": "2026-11-30"
+ },
+ "ovos-flashrank-reranker-plugin": {
+  "status": "broken",
+  "reason": "installs, but registers no solver plugin; the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "solver",
+  "version": "0.0.0",
+  "tested": "2026-11-25"
+ },
+ "ovos-google-translate-plugin": {
+  "status": "works",
+  "reason": "",
+  "note": "en -> en, da -> da",
+  "panel": true,
+  "kind": "lang_detect",
+  "version": "0.0.4a3",
+  "tested": "2026-11-25"
+ },
+ "ovos_hierarchical_knn_pipeline": {
+  "status": "broken",
+  "reason": "does not install: ERROR: faiss-cpu has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "pipeline",
+  "version": "0.0.1",
+  "tested": "2026-11-25"
+ },
+ "ovos-hivemind-pipeline-plugin": {
+  "status": "broken",
+  "reason": "does not install: ERROR: pycryptodomex>=3.19.1 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
+  "panel": true,
+  "kind": "pipeline",
+  "version": "0.0.3",
+  "tested": "2026-11-26"
+ },
+ "ovos-lang-detector-classics-plugin": {
+  "status": "broken",
+  "reason": "does not work here: ValueError: Failed to load module: ovos-lang-detector-plugin-fastlang",
+  "panel": true,
+  "kind": "lang_detect",
+  "version": "0.0.2a4",
+  "tested": "2026-11-26"
+ },
+ "ovos-markov-pipeline-plugin": {
+  "status": "broken",
+  "reason": "does not install: ERROR: onnx has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
+  "panel": true,
+  "kind": "pipeline",
+  "version": "0.5.2a2",
+  "tested": "2026-11-26"
+ },
+ "ovos-media-provider-bandcamp": {
+  "status": "untested",
+  "reason": "found nothing for news, jazz, radio or music (may need to be set up)",
+  "panel": true,
+  "kind": "media_provider",
+  "version": "0.0.1a4",
+  "tested": "2026-11-26"
+ },
+ "ovos-media-provider-mass": {
+  "status": "broken",
+  "reason": "does not install: ERROR: orjson>=3.9 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
+  "panel": true,
+  "kind": "media_provider",
+  "version": "0.0.1a6",
+  "tested": "2026-11-26"
+ },
+ "ovos-media-provider-soundcloud": {
+  "status": "untested",
+  "reason": "found nothing for news, jazz, radio or music (may need to be set up)",
+  "panel": true,
+  "kind": "media_provider",
+  "version": "0.0.1a4",
+  "tested": "2026-11-26"
+ },
+ "ovos-media-provider-spotify": {
+  "status": "untested",
+  "reason": "found nothing for news, jazz, radio or music (may need to be set up)",
+  "panel": true,
+  "kind": "media_provider",
+  "version": "0.0.1a6",
+  "tested": "2026-11-26"
+ },
+ "ovos-media-provider-youtube": {
+  "status": "untested",
+  "reason": "found nothing for news, jazz, radio or music (may need to be set up)",
+  "panel": true,
+  "kind": "media_provider",
+  "version": "0.0.1a4",
+  "tested": "2026-11-26"
+ },
+ "ovos-plugin-linguonnx": {
+  "status": "broken",
+  "reason": "does not install: ERROR: sentencepiece>=0.2.0 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "translate",
+  "version": "0.3.3a1",
+  "tested": "2026-11-27"
+ },
+ "ovos-skill-ggwave": {
+  "status": "broken",
+  "reason": "does not install: ERROR: No matching distribution found for ovos-workshop<4.0.0,>=0.0.15",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.3.4",
+  "tested": "2026-11-27"
+ },
+ "ovos-solver-hivemind-plugin": {
+  "status": "broken",
+  "reason": "does not install: ERROR: pycryptodomex>=3.19.1 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
+  "panel": true,
+  "kind": "solver",
+  "version": "0.0.3",
+  "tested": "2026-11-27"
+ },
+ "ovos_stt_plugin_azure": {
+  "status": "works",
+  "reason": "",
+  "note": "heard \"What time is it?\"",
+  "panel": true,
+  "kind": "stt",
+  "version": "0.0.0a4",
+  "tested": "2026-11-27"
+ },
+ "ovos-stt-plugin-rover": {
+  "status": "works",
+  "reason": "",
+  "note": "heard \"What time is it?\"",
+  "panel": true,
+  "kind": "stt",
+  "version": "0.0.1",
+  "tested": "2026-11-27"
+ },
+ "ovos-stt-plugin-sherpa-onnx": {
+  "status": "broken",
+  "reason": "does not install: ERROR: sherpa_onnx has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
+  "panel": true,
+  "kind": "stt",
+  "version": "0.0.1",
+  "tested": "2026-11-27"
+ },
+ "ovos_tts_plugin_azure": {
+  "status": "works",
+  "reason": "",
+  "note": "2.6 s of speech in 0.6 s",
+  "panel": true,
+  "kind": "tts",
+  "version": "0.1.2a2",
+  "tested": "2026-11-27"
+ },
+ "ovos-tts-plugin-google-tx": {
+  "status": "works",
+  "reason": "",
+  "note": "2.6 s of speech in 0.6 s",
+  "panel": true,
+  "kind": "tts",
+  "version": "1.0.3",
+  "tested": "2026-11-27"
+ },
+ "ovos-tts-plugin-mimic": {
+  "status": "works",
+  "reason": "",
+  "note": "2.8 s of speech in 1.2 s",
+  "panel": true,
+  "kind": "tts",
+  "version": "0.3.0",
+  "tested": "2026-11-28"
+ },
+ "ovos-tts-plugin-pico": {
+  "status": "works",
+  "reason": "",
+  "note": "2.5 s of speech in 1.0 s",
+  "panel": true,
+  "kind": "tts",
+  "version": "0.0.3.post1",
+  "tested": "2026-11-28"
+ },
+ "ovos-tts-plugin-polly": {
+  "status": "works",
+  "reason": "",
+  "note": "2.6 s of speech in 2.1 s",
+  "panel": true,
+  "kind": "tts",
+  "version": "0.2.1",
+  "tested": "2026-11-28"
+ },
+ "ovos-tts-plugin-SAM": {
+  "status": "works",
+  "reason": "",
+  "note": "2.6 s of speech in 1.2 s",
+  "panel": true,
+  "kind": "tts",
+  "version": "0.0.1",
+  "tested": "2026-11-28"
+ },
+ "ovos-tts-transformer-sox-plugin": {
+  "status": "broken",
+  "reason": "installs, but registers no tts plugin; the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "tts",
+  "version": "0.0.0a4",
+  "tested": "2026-11-28"
+ },
+ "ovos-skill-recipe-helper": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.1",
+  "tested": "2026-11-28"
+ },
+ "ovos-skill-screenshot": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.0.7",
+  "tested": "2026-11-28"
+ },
+ "ovos-skill-filebrowser": {
+  "status": "broken",
+  "reason": "does not install: ERROR: No matching distribution found for ovos-workshop>=0.0.12a20,~=0.0",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.0.2",
+  "tested": "2026-11-28"
+ },
+ "ovos-skill-diagnostics": {
+  "status": "broken",
+  "reason": "does not install: ERROR: psutil has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.0.8",
+  "tested": "2026-11-29"
+ },
+ "thalovant-skill-custos-fallback": {
+  "status": "works",
+  "reason": "the settings panel does not install this kind of plugin yet",
+  "note": "loads without errors; it has no examples of its own",
+  "panel": false,
+  "kind": "skill",
+  "version": "0.1.6",
+  "tested": "2026-11-29"
  }
 }
