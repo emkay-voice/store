@@ -18,7 +18,7 @@ Only skills klondike calls "Looks Complete" (tier 1) are taken.
     (tools/test_home.py), for Emkay Home and other normal installs.
   * data/where.json: where a skill belongs when the tests cannot tell
     (it needs the house, or the browser), and what is never in the store.
-  * Emkay Home's build.json: what Emkay Home comes with.
+  * Emkay Home's skills.list: what Emkay Home comes with.
 
 What it writes:
   site/data/skills.json   one slim record per skill, texts per language
@@ -43,8 +43,9 @@ SITE = REPO / "site"
 
 KLONDIKE = "https://andlo.github.io/ovos-klondike-mercantile/skills.json"
 EMKAY = "https://app.emkay.ai/build.json"
-#: what Emkay Home comes with, published like Emkay's (emkay-voice/emkay-home#51)
-HOME = "https://emkay-voice.github.io/emkay-home/build.json"
+#: what Emkay Home comes with: the skills.list it seeds the house's OVOS with
+#: (emkay-voice/emkay-home#51)
+HOME = "https://raw.githubusercontent.com/emkay-voice/emkay-home/main/emkay_home/profile/skills.list"
 
 #: The languages Emkay supports (80 % or more on ovos-localize), as Emkay's
 #: locale folders name them. The store speaks these.
@@ -158,6 +159,33 @@ def locale_texts() -> dict:
     return out
 
 
+def home_packages(source: str = HOME) -> set:
+    """The packages Emkay Home comes with (normalized), from its skills.list:
+    one requirement per line; extras (ovos-core[skills-essential]) are looked
+    up on PyPI, as pip would install them."""
+    if source.startswith(("http://", "https://")):
+        req = urllib.request.Request(source, headers={"User-Agent": "emkay-store-build"})
+        with urllib.request.urlopen(req, timeout=60) as r:  # noqa: S310 - https only
+            text = r.read().decode()
+    else:
+        text = Path(source).read_text()
+    out = set()
+    for line in text.splitlines():
+        line = line.split("#")[0].strip()
+        m = re.match(r"^([A-Za-z0-9._-]+)(?:\[([^\]]+)\])?", line)
+        if not m or "://" in line:
+            continue
+        out.add(norm(m[1]))
+        for extra in (m[2] or "").split(","):
+            extra = extra.strip()
+            if not extra:
+                continue
+            for dep in load(f"https://pypi.org/pypi/{m[1]}/json")["info"].get("requires_dist") or []:
+                if re.search(rf"""extra\s*==\s*["']{re.escape(extra)}["']""", dep):
+                    out.add(norm(re.match(r"^[A-Za-z0-9._-]+", dep)[0]))
+    return out
+
+
 def read_compat(path: str) -> dict:
     """A test's results by normalized package name (data/compat*.json)."""
     f = REPO / path
@@ -225,11 +253,10 @@ def main():
         emkay = {}
     builtin = {norm(v.split("==")[0]) for v in emkay.get("versions", [])}
     try:
-        home = load(args.home)
+        home_builtin = home_packages(args.home)
     except Exception as e:
-        print(f"no Emkay Home build.json ({e}); nothing is marked as coming with it", file=sys.stderr)
-        home = {}
-    home_builtin = {norm(v.split("==")[0]) for v in home.get("versions", [])}
+        print(f"no Emkay Home skills.list ({e}); nothing is marked as coming with it", file=sys.stderr)
+        home_builtin = set()
     compat = read_compat("data/compat.json")
     compat_home = read_compat("data/compat-home.json")
     rules = json.loads((REPO / "data/categories.json").read_text())

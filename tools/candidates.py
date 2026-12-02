@@ -27,7 +27,7 @@ import json
 import re
 import sys
 
-from build import EMKAY, HOME, KLONDIKE, REPO, load, norm, read_compat, where_of, where_rules
+from build import EMKAY, KLONDIKE, REPO, home_packages, load, norm, read_compat, where_of, where_rules
 
 RETEST_DAYS = 30
 
@@ -99,7 +99,7 @@ def main():
     home = args.place == "home"
     only = {norm(p) for p in args.only.split(",") if p.strip()}
     try:
-        builtin = {norm(v.split("==")[0]) for v in load(HOME if home else EMKAY).get("versions", [])}
+        builtin = home_packages() if home else {norm(v.split("==")[0]) for v in load(EMKAY).get("versions", [])}
     except Exception as e:
         print(f"no build.json for {args.place}: {e}", file=sys.stderr)
         builtin = set()
