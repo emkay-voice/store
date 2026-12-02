@@ -1,0 +1,55 @@
+# The nightly skill test on a real OpenVoiceOS (#12): install the next few
+# store skills and plugins in ovos-docker's own ovos-core image – the one
+# Emkay Home runs – see whether they load and answer their own examples, and
+# commit the results to data/compat-home.json. What the browser could not run
+# goes first: the store hides it until this test has tried it.
+# Then it starts the store build (pages.yml), as the test in Emkay does.
+name: Test skills on OpenVoiceOS
+
+on:
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "How many skills to try"
+        default: "8"
+      packages:
+        description: "Only these packages, comma-separated, whatever their turn"
+        default: ""
+  schedule:
+    - cron: "47 3 * * *"   # after the test in Emkay, before the store's build
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: test-home
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: The bus client the test listens with
+        run: pip install ovos-bus-client
+      - name: Pick the skills to try
+        run: python tools/candidates.py --place home --max "${{ inputs.max || '8' }}" --only "${{ inputs.packages }}" > candidates.json
+      - name: Install and try each one
+        run: python tools/test_home.py candidates.json
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/compat-home.json
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -m "Skill test results on OpenVoiceOS $(date -u +%F)"
+          git pull --rebase -q   # the store may have moved on meanwhile
+          git push
+          gh workflow run pages.yml
+        env:
+          GH_TOKEN: ${{ github.token }}

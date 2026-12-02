@@ -10,10 +10,16 @@ Entries in data/compat.json without "tested" were written by hand (a
 reason the test cannot see, such as CORS for a site the skill only reads
 when asked); those are never retested.
 
+With --place home, the same for the test on a real OVOS
+(tools/test_home.py, data/compat-home.json): Emkay Home's own skills are
+skipped instead of Emkay's, nothing that only makes sense in the browser
+(data/where.json "emkay") is tried, and what is broken in the browser goes
+first - that is what the store hides until this test has tried it.
+
 Skills, and the plugin kinds in PLUGIN_KINDS.
 Writes a JSON list of {package, version, skill_id, kind, api_key, examples, provider}
 to stdout.
-Usage: python tools/candidates.py [--max N]
+Usage: python tools/candidates.py [--max N] [--place emkay|home]
 """
 import argparse
 import datetime
@@ -21,7 +27,7 @@ import json
 import re
 import sys
 
-from build import EMKAY, KLONDIKE, REPO, load, norm
+from build import EMKAY, HOME, KLONDIKE, REPO, load, norm, read_compat, where_of, where_rules
 
 RETEST_DAYS = 30
 
@@ -87,15 +93,19 @@ def main():
     ap.add_argument("--only", default="",
                     help="comma-separated packages to test now, whatever their turn "
                          "(e.g. right after an upstream fix is released)")
+    ap.add_argument("--place", choices=("emkay", "home"), default="emkay",
+                    help="emkay: the test in the browser; home: on a real OVOS")
     args = ap.parse_args()
+    home = args.place == "home"
     only = {norm(p) for p in args.only.split(",") if p.strip()}
     try:
-        builtin = {norm(v.split("==")[0]) for v in load(EMKAY).get("versions", [])}
+        builtin = {norm(v.split("==")[0]) for v in load(HOME if home else EMKAY).get("versions", [])}
     except Exception as e:
-        print(f"no Emkay build.json: {e}", file=sys.stderr)
+        print(f"no build.json for {args.place}: {e}", file=sys.stderr)
         builtin = set()
-    compat = {norm(k): v for k, v in json.loads((REPO / "data/compat.json").read_text()).items()
-              if not k.startswith("_")}
+    in_browser = read_compat("data/compat.json")
+    compat = read_compat("data/compat-home.json") if home else in_browser
+    where = where_rules()
     today = datetime.date.today()
     try:   # the wheels the store built (tools/build_wheels.py)
         built = set(load("https://store.emkay.ai/wheels/index.json"))
@@ -111,6 +121,10 @@ def main():
         if key in seen or key in builtin:
             continue
         seen.add(key)
+        if home and where_of(key, where, "untested", "untested") == ["emkay"]:
+            continue                       # only makes sense in the browser
+        # on a real OVOS, what the browser could not run goes first
+        first = 0 if home and (in_browser.get(key) or {}).get("status") == "broken" else 1
         c = compat.get(key)
         version = s.get("pypi_version") or ""
         if only:
@@ -122,7 +136,7 @@ def main():
                 pass
             rank = (0, 0)
         elif c is None:
-            rank = (0, 0)
+            rank = (0, first)
         elif "tested" not in c:
             continue                       # written by hand
         elif c.get("version") != version:
