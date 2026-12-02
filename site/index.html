@@ -29,6 +29,12 @@
     </div>
     <nav id="cats" class="cats" aria-label="Categories"></nav>
     <div class="filters">
+      <!-- where it should run: everything, an Emkay on its own, or Emkay Home -->
+      <div id="place" class="place" role="group" data-t-aria="place.label">
+        <button type="button" data-place="" data-t="place.all">All</button>
+        <button type="button" data-place="emkay" data-t="place.emkay">Emkay</button>
+        <button type="button" data-place="home" data-t="place.home">Emkay Home</button>
+      </div>
       <label><input type="checkbox" id="mylang"> <span data-t="my_lang_only"></span></label>
       <span id="count" class="count"></span>
     </div>

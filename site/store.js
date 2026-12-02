@@ -121,12 +121,19 @@ sel.onchange = () => { lang = sel.value; localStorage.setItem("emkay-store-lang"
 
 // ------------------------------------------------------------ filters
 const params = new URLSearchParams(location.search);
-const state = { q: params.get("q") || "", cat: params.get("category") || "", mylang: false };
+const state = { q: params.get("q") || "", cat: params.get("category") || "", mylang: false,
+  // "" (all), "emkay" or "home": where it should run (data/where.json, the two tests)
+  place: ["emkay", "home"].includes(params.get("place")) ? params.get("place") : "" };
 $("q").value = state.q;
 $("q").oninput = () => { state.q = $("q").value; render(); };
 $("mylang").onchange = () => { state.mylang = $("mylang").checked; render(); };
 
-const visible = () => skills.filter((s) => !state.mylang || speaksMine(s));
+const visible = () => skills.filter((s) => (!state.mylang || speaksMine(s))
+  && (!state.place || (s.where || []).includes(state.place)));
+/** The place chosen at the top: which test's verdict a skill shows. */
+for (const b of document.querySelectorAll("#place [data-place]")) {
+  b.onclick = () => { state.place = b.dataset.place; render(); };
+}
 
 function matches(s) {
   if (state.cat && s.category !== state.cat) return false;
@@ -174,20 +181,34 @@ addEventListener("error", (e) => {
   }
 }, true);
 
+/** The verdict to show: the chosen place's, else the skill's own place's. */
+const statusOf = (s) => (state.place && s.status_by_where?.[state.place]) || s.status;
+/** "Comes with ..." for the place it comes with; short=true: the button's "Included". */
+const builtinText = (s, short = false) => {
+  const home = (state.place || only(s) || "emkay") === "home";
+  return t(short ? (home ? "included_home" : "included") : (home ? "status.builtin_home" : "status.builtin"));
+};
 function badge(s) {
-  return `<span class="tag ${s.status}">${esc(t(`status.${s.status}`))}</span>`;
+  const st = statusOf(s);
+  return `<span class="tag ${st}">${esc(st === "builtin" ? builtinText(s) : t(`status.${st}`))}</span>`;
 }
 /** The one place a skill fits, when it is not both (tools/build.py where_of):
  * "home" (Emkay Home), "emkay" (an Emkay on its own), or "". */
 const only = (s) => (s.where || []).length === 1 ? s.where[0] : "";
+/** Got from the house's control panel, not into this browser: what only fits
+ * Emkay Home, and everything while Emkay Home is the place chosen. */
+const forHome = (s) => only(s) === "home" || state.place === "home";
 /** Where it belongs, when not on both: Emkay Home, or Emkay only. */
 function whereTag(s) {
   return only(s) ? `<span class="tag where-${only(s)}">${esc(t(`where.${only(s)}`))}</span>` : "";
 }
 function tags(s, onCard = false) {
   // "works in Emkay" is the browser test's verdict: not shown for what belongs on Emkay Home
-  const out = [only(s) === "home" ? "" : badge(s),
+  // "works in Emkay" is the browser test's verdict: shown for what belongs on
+  // Emkay Home only once that place is chosen (then it is the Home test's)
+  const out = [only(s) === "home" && state.place !== "home" ? "" : badge(s),
     onCard && only(s) === "home" ? "" : whereTag(s)];   // on a card its button already says it
+  if (s.heavy) out.push(`<span class="tag heavy">${esc(t("heavy"))}</span>`);
   if (!speaksMine(s)) out.push(`<span class="tag lang-miss">${esc(t("not_in_lang"))}</span>`);
   if (s.api_key) out.push(`<span class="tag">${esc(t("api_key"))}</span>`);
   return out.join("");
@@ -195,10 +216,10 @@ function tags(s, onCard = false) {
 
 /** The "Get" button as in an app store: a pill; included skills say so. */
 function getButton(s) {
-  if (s.status === "builtin") return `<span class="pill done">${esc(t("included"))}</span>`;
+  if (statusOf(s) === "builtin") return `<span class="pill done">${esc(builtinText(s, true))}</span>`;
   // installed from the house's control panel, not into this browser: the
   // pill opens the skill's page, which says how
-  if (only(s) === "home") return `<span class="pill home">${esc(t("where.home"))}</span>`;
+  if (forHome(s)) return `<span class="pill home">${esc(t("where.home"))}</span>`;
   return `<a class="pill" href="${APP}?install=${encodeURIComponent(s.package)}" data-get>${esc(t("get"))}</a>`;
 }
 
@@ -262,8 +283,8 @@ function devBox(s) {
 /** Get on a skill's page: one big button at the end, after you have read what
  * the skill does, with the line saying what it does right under it. */
 function detailGet(s) {
-  if (s.status === "builtin") return `<div class="dget"><span class="pill done">${esc(t("included"))}</span></div>`;
-  if (only(s) === "home") return `<div class="dget"><p class="hint">${esc(t("where.home.hint"))}</p>
+  if (statusOf(s) === "builtin") return `<div class="dget"><span class="pill done">${esc(builtinText(s, true))}</span></div>`;
+  if (forHome(s)) return `<div class="dget"><p class="hint">${esc(t(only(s) === "home" ? "where.home.hint" : "where.home.get"))}</p>
     <a class="btn" href="https://emkay.ai/home" target="_blank" rel="noopener">${esc(t("where.home.more"))}</a></div>`;
   return `<div class="dget"><a class="btn primary" href="${APP}?install=${encodeURIComponent(s.package)}" data-get>${esc(t("get"))}</a>
     <p class="hint">${esc(t("install.hint"))}</p></div>`;
@@ -272,6 +293,7 @@ function detailGet(s) {
 // ------------------------------------------------------------ pages
 function render() {
   const list = visible();
+  for (const b of document.querySelectorAll("#place [data-place]")) b.setAttribute("aria-pressed", String(b.dataset.place === state.place));
   renderCats(list);
   const front = !state.q && !state.cat;
   $("front").hidden = !front;
@@ -301,6 +323,7 @@ function render() {
   const url = new URL(location);
   state.q ? url.searchParams.set("q", state.q) : url.searchParams.delete("q");
   state.cat ? url.searchParams.set("category", state.cat) : url.searchParams.delete("category");
+  state.place ? url.searchParams.set("place", state.place) : url.searchParams.delete("place");
   history.replaceState(null, "", url);
 }
 
