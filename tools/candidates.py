@@ -51,6 +51,12 @@ def kind_of(s):
     return PLUGIN_KINDS.get(s.get("component_type"))
 
 
+def left_out() -> set:
+    """Packages never in the store, nor tested (data/where.json "left_out")."""
+    from build import where_rules
+    return set(where_rules()["left_out"])
+
+
 def taken(s) -> bool:
     """Whether the store looks at this klondike entry at all.
 
@@ -60,6 +66,8 @@ def taken(s) -> bool:
     they have no GitHub release yet (alphas on PyPI); they replace the old
     OCP search skills, which are tier 1."""
     if not s.get("on_pypi") or not s.get("package_name") or s.get("archived"):
+        return False
+    if norm(s["package_name"]) in left_out():   # data/where.json: never in the store
         return False
     if s.get("tier") == 1:
         return True

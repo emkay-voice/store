@@ -162,8 +162,6 @@
   "ovos-skill-date-time": "information",
   "ovos-skill-alerts": "productivity",
   "ovos-skill-homescreen": "tools",
-  "skill-homeassistant": "home",
-  "neon-homeassistant-skill": "home",
   "ovos-skill-ddg": "information",
   "ovos-skill-wordnet": "information",
   "ovos-skill-pokepedia": "information",
@@ -195,8 +193,6 @@
  "names": {
   "ovos-skill-ddg": "DuckDuckGo",
   "ovos-skill-wolfie": "Wolfram Alpha",
-  "skill-homeassistant": "Home Assistant",
-  "neon-homeassistant-skill": "Home Assistant (Neon)",
   "ovos-skill-cmd": "Commands",
   "neon-skill-speed_test": "Speed Test",
   "skill-musicassistant": "Music Assistant",
@@ -205,11 +201,5 @@
   "ovos-skill-wordnet": "WordNet",
   "ovos-skill-pokepedia": "Pokédex"
  },
- "descriptions": {
-  "skill-homeassistant": "Control Home Assistant by voice: lights, switches, covers, sensors, scenes and scripts, and anything else through Home Assistant's own Assist."
- },
- "notes": {
-  "skill-homeassistant": "note.ha_link",
-  "neon-homeassistant-skill": "note.ha_link"
- }
+ "descriptions": {}
 }

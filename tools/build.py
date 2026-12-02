@@ -14,6 +14,8 @@ Only skills klondike calls "Looks Complete" (tier 1) are taken.
   * data/categories.json: the store's categories, the words that place a
     skill in one, and per-package overrides.
   * data/featured.json: how the "Featured" row is picked (pick_featured).
+  * data/where.json: where a skill belongs - on an Emkay on its own, on
+    Emkay Home, or both (the default) - and what is never in the store.
 
 What it writes:
   site/data/skills.json   one slim record per skill, texts per language
@@ -151,6 +153,27 @@ def locale_texts() -> dict:
     return out
 
 
+def where_rules() -> dict:
+    """data/where.json, package names normalized."""
+    w = json.loads((REPO / "data/where.json").read_text())
+    return {
+        "home": {norm(p) for p in w.get("home", [])},
+        "home_prefixes": [norm(p) for p in w.get("home_prefixes", [])],
+        "emkay": {norm(p) for p in w.get("emkay", [])},
+        "emkay_prefixes": [norm(p) for p in w.get("emkay_prefixes", [])],
+        "left_out": {norm(p): why for p, why in w.get("left_out", {}).items()},
+    }
+
+
+def where_of(key, w) -> str:
+    """"home", "emkay" or "both": where a (normalized) package belongs."""
+    if key in w["home"] or any(key.startswith(p) for p in w["home_prefixes"]):
+        return "home"
+    if key in w["emkay"] or any(key.startswith(p) for p in w["emkay_prefixes"]):
+        return "emkay"
+    return "both"
+
+
 def kind_of(s):
     """"skill", a plugin kind (candidates.PLUGIN_KINDS), or None."""
     from candidates import kind_of as k
@@ -184,6 +207,7 @@ def main():
     descriptions = {norm(k): v for k, v in rules.get("descriptions", {}).items()}
     notes = {norm(k): v for k, v in rules.get("notes", {}).items()}
     feat_rules = json.loads((REPO / "data/featured.json").read_text())
+    where = where_rules()
 
     skills, seen, hidden = [], set(), []
     for s in found:
@@ -212,6 +236,9 @@ def main():
             "kind": kind,
             "category": categorize(s, rules) if kind == "skill" else PLUGIN_CATEGORIES[kind],
             "status": status,
+            # "emkay", "home" or "both" (data/where.json); Emkay Home's
+            # control panel reads this file too
+            "where": where_of(key, where),
             "reason": c.get("reason", ""),
             # a note on the skill's page: a key of the store's own texts
             # (locale/), from data/categories.json "notes"
@@ -246,16 +273,19 @@ def main():
         "featured": pick_featured([x for x in skills if x["kind"] == "skill"], feat_rules),
         "emkay": {k: emkay.get(k) for k in ("version", "build", "commit")},
     }, indent=1))
+    # the index is for Emkay's own control panel: nothing that belongs on Emkay Home
     index = write_package_index(
-        [x["package"] for x in skills if x["status"] in ("builtin", "works")]
+        [x["package"] for x in skills if x["status"] in ("builtin", "works") and x["where"] != "home"]
         + [v.split("==")[0] for v in emkay.get("versions", [])],
-        untested=[x["package"] for x in skills if x["status"] == "untested"])
+        untested=[x["package"] for x in skills if x["status"] == "untested" and x["where"] != "home"])
     print(f"package index for the control panel: {index} packages")
     by = {}
     for s in skills:
         by[s["category"]] = by.get(s["category"], 0) + 1
     print(f"{len(skills)} skills: " + ", ".join(f"{k} {v}" for k, v in sorted(by.items()))
           + f"; built in {sum(s['status'] == 'builtin' for s in skills)}"
+          + f"; Emkay Home only {sum(s['where'] == 'home' for s in skills)}"
+          + f", Emkay only {sum(s['where'] == 'emkay' for s in skills)}"
           + f"; left out (does not work in a browser): {', '.join(hidden) or 'none'}")
 
 

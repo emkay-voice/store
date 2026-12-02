@@ -177,8 +177,15 @@ addEventListener("error", (e) => {
 function badge(s) {
   return `<span class="tag ${s.status}">${esc(t(`status.${s.status}`))}</span>`;
 }
-function tags(s) {
-  const out = [badge(s)];
+/** Where it belongs, when not on both (data/where.json): Emkay Home, or Emkay only. */
+function whereTag(s) {
+  return s.where === "home" || s.where === "emkay"
+    ? `<span class="tag where-${s.where}">${esc(t(`where.${s.where}`))}</span>` : "";
+}
+function tags(s, onCard = false) {
+  // "works in Emkay" is the browser test's verdict: not shown for what belongs on Emkay Home
+  const out = [s.where === "home" ? "" : badge(s),
+    onCard && s.where === "home" ? "" : whereTag(s)];   // on a card its button already says it
   if (!speaksMine(s)) out.push(`<span class="tag lang-miss">${esc(t("not_in_lang"))}</span>`);
   if (s.api_key) out.push(`<span class="tag">${esc(t("api_key"))}</span>`);
   return out.join("");
@@ -187,6 +194,9 @@ function tags(s) {
 /** The "Get" button as in an app store: a pill; included skills say so. */
 function getButton(s) {
   if (s.status === "builtin") return `<span class="pill done">${esc(t("included"))}</span>`;
+  // installed from the house's control panel, not into this browser: the
+  // pill opens the skill's page, which says how
+  if (s.where === "home") return `<span class="pill home">${esc(t("where.home"))}</span>`;
   return `<a class="pill" href="${APP}?install=${encodeURIComponent(s.package)}" data-get>${esc(t("get"))}</a>`;
 }
 
@@ -198,7 +208,7 @@ function card(s) {
       <div class="by">${esc(t(`category.${s.category}`))}</div></div>${getButton(s)}</div>
     <p>${esc(tx.description)}</p>
     ${say ? `<div class="say">“${esc(say)}”</div>` : ""}
-    <div class="tags">${tags(s)}</div></article>`;
+    <div class="tags">${tags(s, true)}</div></article>`;
 }
 
 /** A small row entry for a shelf (icon, name, one line, Get). */
@@ -251,6 +261,8 @@ function devBox(s) {
  * the skill does, with the line saying what it does right under it. */
 function detailGet(s) {
   if (s.status === "builtin") return `<div class="dget"><span class="pill done">${esc(t("included"))}</span></div>`;
+  if (s.where === "home") return `<div class="dget"><p class="hint">${esc(t("where.home.hint"))}</p>
+    <a class="btn" href="https://emkay.ai/home" target="_blank" rel="noopener">${esc(t("where.home.more"))}</a></div>`;
   return `<div class="dget"><a class="btn primary" href="${APP}?install=${encodeURIComponent(s.package)}" data-get>${esc(t("get"))}</a>
     <p class="hint">${esc(t("install.hint"))}</p></div>`;
 }
@@ -305,6 +317,7 @@ function openDetail(s) {
     <div class="tags">${tags(s)}${s.official ? `<span class="tag">${esc(t("official"))}</span>` : ""}</div>
     <p class="desc">${esc(tx.description)}</p>
     ${s.note ? `<p class="note">${esc(t(s.note))}</p>` : ""}
+    ${s.where === "emkay" ? `<p class="note">${esc(t("where.emkay.hint"))}</p>` : ""}
     ${examples ? `<h4>${esc(t("examples"))}</h4><ul class="say">${examples}</ul>` : ""}
     ${langs ? `<h4>${esc(t("languages"))}</h4><p class="meta">${esc(langs)}</p>` : ""}
     <p class="meta">${esc(s.package)} ${esc(s.version || "")}${s.license ? ` · ${esc(s.license)}` : ""}${s.updated ? ` · ${esc(s.updated)}` : ""}

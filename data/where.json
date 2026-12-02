@@ -1,0 +1,26 @@
+{
+ "_about": [
+  "Where a skill or plugin belongs. Every package not listed runs on both: on an Emkay on its own (in the browser) and on Emkay Home.",
+  "home: needs the house - it talks to devices on the local network or needs a machine that runs all the time. The store sends you to Emkay Home's control panel instead of installing it in the browser, and it is not in the package index for Emkay's own control panel.",
+  "emkay: only makes sense in the browser (the browser's own voice, sensors and so on).",
+  "prefixes: every package whose name starts with one of these.",
+  "left_out: never in the store, with why. Not tested either."
+ ],
+ "home": [
+  "ovos-skill-home",
+  "ovos-PHAL-plugin-home"
+ ],
+ "home_prefixes": [
+  "ovos-home-plugin-"
+ ],
+ "emkay": [
+  "ovos-phal-plugin-browser",
+  "ovos-tts-plugin-browser",
+  "ovos-audio-plugin-browser"
+ ],
+ "emkay_prefixes": [],
+ "left_out": {
+  "skill-homeassistant": "Home Assistant goes through Emkay's own connection (Hvor skal Emkay tænke? -> Home Assistant's Assist) and Emkay Home's home (ovos-PHAL-plugin-home with the Home Assistant brand)",
+  "neon-homeassistant-skill": "as skill-homeassistant"
+ }
+}

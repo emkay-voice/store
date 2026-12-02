@@ -63,6 +63,8 @@ main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 40px; }
 .tag.untested { background: #1a2430; color: var(--muted); }
 .tag.broken { background: rgba(255, 92, 92, .14); color: var(--bad); }
 .tag.lang-miss { color: var(--warn); }
+.tag.where-home { background: rgba(255, 179, 71, .15); color: #ffc677; }
+.tag.where-emkay { background: rgba(30, 155, 255, .12); color: #9fd2ff; }
 .empty { color: var(--muted); padding: 40px 0; text-align: center; grid-column: 1 / -1; }
 
 .detail { width: min(640px, 94vw); max-height: 88vh; background: var(--card); color: var(--fg);
@@ -145,7 +147,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 40px; }
 .hero .say { color: #fff; opacity: .85; font-style: italic; font-size: 14px; }
 .hero-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; }
 .hero .pill { background: rgba(255, 255, 255, .92); color: #0b1a2a; }
-.hero .pill.done { background: rgba(255, 255, 255, .22); color: #fff; }
+.hero .pill.done, .hero .pill.home { background: rgba(255, 255, 255, .22); color: #fff; }
 
 /* shelves: three columns of compact rows on a wide screen, one on a phone */
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 4px 22px; }
@@ -162,6 +164,8 @@ main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 40px; }
   text-decoration: none; border-radius: 16px; padding: 6px 16px; text-transform: uppercase; letter-spacing: .03em; }
 .pill:hover { background: var(--accent); color: #fff; }
 .pill.done { background: transparent; color: var(--muted); font-weight: 600; text-transform: none; letter-spacing: 0; padding: 6px 4px; }
+.pill.home { background: rgba(255, 179, 71, .15); color: #ffc677; text-transform: none; letter-spacing: 0; }
+.pill.home:hover { background: rgba(255, 179, 71, .28); color: #ffc677; }
 
 /* icons as app icons: a rounded tile; pictures on a light tile, initials on the category's colour */
 .icon { width: 52px; height: 52px; border-radius: 14px; font-size: 22px; color: #fff; }

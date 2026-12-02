@@ -15,6 +15,13 @@ to say to them.
   A skill that does not work in a browser is left out. A nightly job installs
   the next skills in Emkay and tries them
   ([emkay-voice/emkay#21](https://github.com/emkay-voice/emkay/issues/21)).
+- **Emkay, Emkay Home or both:** most skills run on both. Some belong on
+  Emkay Home – they talk to the house's devices or must run all the time
+  (`ovos-skill-home`) – and are installed from the house's control panel,
+  not into the browser; a few only make sense in the browser. Which is which:
+  [data/where.json](data/where.json), shown as `where` in `skills.json`. That
+  file also lists what is never in the store (Home Assistant's skills: Emkay
+  reaches Home Assistant through its own connection and Emkay Home's home).
 - **A package index for the control panel:** `store.emkay.ai/simple/` lists
   only what works, and Emkay's control panel searches it instead of all of
   PyPI. Any OVOS device can use it (`webui.pypi_index`).
@@ -42,6 +49,7 @@ cd site && python3 -m http.server 8090
 - [`data/categories.json`](data/categories.json): the store's categories, the
   words that place a skill in one, overrides, readable names and descriptions
 - [`data/featured.json`](data/featured.json): how the front page's *Featured* row is picked: only skills that work in Emkay; new and recently updated ones first, then the skill of the week (changes every ISO week)
+- [`data/where.json`](data/where.json): Emkay Home only, Emkay only, and left out
 - [`data/compat.json`](data/compat.json): what has been tried in Emkay; the
   nightly test writes entries with `tested`, entries without it are written
   by hand and never retried
