@@ -14,9 +14,12 @@
   "ovos-home-plugin-"
  ],
  "emkay": [
+  "ovos-audio-plugin-browser",
   "ovos-phal-plugin-browser",
+  "ovos-stt-plugin-browser",
+  "ovos-stt-plugin-whisper-browser",
   "ovos-tts-plugin-browser",
-  "ovos-audio-plugin-browser"
+  "ovos-tts-plugin-piper-browser"
  ],
  "emkay_prefixes": [],
  "left_out": {

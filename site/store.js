@@ -190,7 +190,9 @@ const builtinText = (s, short = false) => {
 };
 function badge(s) {
   const st = statusOf(s);
-  return `<span class="tag ${st}">${esc(st === "builtin" ? builtinText(s) : t(`status.${st}`))}</span>`;
+  // "works" and "broken" say where: the Home test's verdict is on Emkay Home
+  const home = (state.place || only(s)) === "home" && st !== "untested";
+  return `<span class="tag ${st}">${esc(st === "builtin" ? builtinText(s) : t(`status.${st}${home ? "_home" : ""}`))}</span>`;
 }
 /** The one place a skill fits, when it is not both (tools/build.py where_of):
  * "home" (Emkay Home), "emkay" (an Emkay on its own), or "". */
