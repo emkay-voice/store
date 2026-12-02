@@ -14,8 +14,11 @@ Only skills klondike calls "Looks Complete" (tier 1) are taken.
   * data/categories.json: the store's categories, the words that place a
     skill in one, and per-package overrides.
   * data/featured.json: how the "Featured" row is picked (pick_featured).
-  * data/where.json: where a skill belongs - on an Emkay on its own, on
-    Emkay Home, or both (the default) - and what is never in the store.
+  * data/compat-home.json: the same test's results on a real OVOS
+    (tools/test_home.py), for Emkay Home and other normal installs.
+  * data/where.json: where a skill belongs when the tests cannot tell
+    (it needs the house, or the browser), and what is never in the store.
+  * Emkay Home's build.json: what Emkay Home comes with.
 
 What it writes:
   site/data/skills.json   one slim record per skill, texts per language
@@ -40,6 +43,8 @@ SITE = REPO / "site"
 
 KLONDIKE = "https://andlo.github.io/ovos-klondike-mercantile/skills.json"
 EMKAY = "https://app.emkay.ai/build.json"
+#: what Emkay Home comes with, published like Emkay's (emkay-voice/emkay-home#51)
+HOME = "https://emkay-voice.github.io/emkay-home/build.json"
 
 #: The languages Emkay supports (80 % or more on ovos-localize), as Emkay's
 #: locale folders name them. The store speaks these.
@@ -125,7 +130,7 @@ def pick_featured(skills: list, rules: dict, today=None) -> list:
     with the ISO week, the same for everyone all week."""
     import datetime as dt
     today = today or dt.date.today()
-    working = [s for s in skills if s["status"] in ("builtin", "works")]
+    working = [s for s in skills if s["status_by_where"].get("emkay") in ("builtin", "works")]
     fresh = sorted((s for s in working if s["new"] or s["fresh"]),
                    key=lambda s: s["updated"], reverse=True)[: rules.get("max_fresh", 5)]
     out = [{"package": s["package"], "kind": "new" if s["new"] else "updated"} for s in fresh]
@@ -153,6 +158,14 @@ def locale_texts() -> dict:
     return out
 
 
+def read_compat(path: str) -> dict:
+    """A test's results by normalized package name (data/compat*.json)."""
+    f = REPO / path
+    if not f.exists():
+        return {}
+    return {norm(k): v for k, v in json.loads(f.read_text()).items() if not k.startswith("_")}
+
+
 def where_rules() -> dict:
     """data/where.json, package names normalized."""
     w = json.loads((REPO / "data/where.json").read_text())
@@ -165,13 +178,24 @@ def where_rules() -> dict:
     }
 
 
-def where_of(key, w) -> str:
-    """"home", "emkay" or "both": where a (normalized) package belongs."""
+def where_of(key, w, emkay_status, home_status):
+    """Where a (normalized) package belongs: a list of "emkay" (an Emkay on
+    its own, in the browser) and "home" (Emkay Home, or any normal OVOS
+    install). Empty: nowhere, not in the store.
+
+    data/where.json decides when it names the package; otherwise the tests
+    do (data/compat.json in Emkay, data/compat-home.json on a real OVOS).
+    Something broken in the browser and not yet tried on a real OVOS waits
+    for that test: most of what is broken in the browser is broken
+    everywhere (old pins), and the store should not offer it until we know.
+    """
     if key in w["home"] or any(key.startswith(p) for p in w["home_prefixes"]):
-        return "home"
+        return ["home"]
     if key in w["emkay"] or any(key.startswith(p) for p in w["emkay_prefixes"]):
-        return "emkay"
-    return "both"
+        return ["emkay"]
+    return [place for place, status in (("emkay", emkay_status), ("home", home_status))
+            if status != "broken" and not (place == "home" and status == "untested"
+                                           and emkay_status == "broken")]
 
 
 def kind_of(s):
@@ -190,6 +214,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--klondike", default=KLONDIKE)
     ap.add_argument("--emkay", default=EMKAY)
+    ap.add_argument("--home", default=HOME)
     args = ap.parse_args()
 
     found = load(args.klondike)
@@ -199,8 +224,14 @@ def main():
         print(f"no Emkay build.json ({e}); no skill is marked built in", file=sys.stderr)
         emkay = {}
     builtin = {norm(v.split("==")[0]) for v in emkay.get("versions", [])}
-    compat = {norm(k): v for k, v in json.loads((REPO / "data/compat.json").read_text()).items()
-              if not k.startswith("_")}
+    try:
+        home = load(args.home)
+    except Exception as e:
+        print(f"no Emkay Home build.json ({e}); nothing is marked as coming with it", file=sys.stderr)
+        home = {}
+    home_builtin = {norm(v.split("==")[0]) for v in home.get("versions", [])}
+    compat = read_compat("data/compat.json")
+    compat_home = read_compat("data/compat-home.json")
     rules = json.loads((REPO / "data/categories.json").read_text())
     rules["overrides"] = {norm(k): v for k, v in rules.get("overrides", {}).items()}
     names = {norm(k): v for k, v in rules.get("names", {}).items()}
@@ -223,23 +254,33 @@ def main():
             continue
         seen.add(key)
         c = compat.get(key, {})
+        h = compat_home.get(key, {})
         # broken wins: Emkay's bundle also holds a skill it switches off
         # (ovos-skill-boot-finished)
         status = c.get("status") if c.get("status") == "broken" else \
             "builtin" if key in builtin else c.get("status", "untested")
-        if status == "broken":   # tried and does not work here: not offered at all
+        home_status = h.get("status") if h.get("status") == "broken" else \
+            "builtin" if key in home_builtin else h.get("status", "untested")
+        places = where_of(key, where, status, home_status)
+        if not places:   # tried and works nowhere: not offered at all
             hidden.append(pkg)
             continue
+        by_place = {"emkay": status, "home": home_status}
         skills.append({
             "package": pkg,
             "id": s.get("id"),
             "kind": kind,
             "category": categorize(s, rules) if kind == "skill" else PLUGIN_CATEGORIES[kind],
-            "status": status,
-            # "emkay", "home" or "both" (data/where.json); Emkay Home's
-            # control panel reads this file too
-            "where": where_of(key, where),
-            "reason": c.get("reason", ""),
+            # where it fits, and the test's verdict in each place. A control
+            # panel with "device" set on this store (webui.stores) offers
+            # only what fits its device and shows that place's verdict;
+            # "status" is the first place's, for those that do not
+            "where": places,
+            "status": by_place[places[0]],
+            "status_by_where": {p: by_place[p] for p in places},
+            "reason": (c if places[0] == "emkay" else h).get("reason", ""),
+            # the Home test notes what needs a strong machine
+            "heavy": bool(h.get("heavy")),
             # a note on the skill's page: a key of the store's own texts
             # (locale/), from data/categories.json "notes"
             "note": notes.get(key, ""),
@@ -274,19 +315,20 @@ def main():
         "emkay": {k: emkay.get(k) for k in ("version", "build", "commit")},
     }, indent=1))
     # the index is for Emkay's own control panel: nothing that belongs on Emkay Home
+    emk = [x for x in skills if "emkay" in x["where"]]
     index = write_package_index(
-        [x["package"] for x in skills if x["status"] in ("builtin", "works") and x["where"] != "home"]
+        [x["package"] for x in emk if x["status_by_where"]["emkay"] in ("builtin", "works")]
         + [v.split("==")[0] for v in emkay.get("versions", [])],
-        untested=[x["package"] for x in skills if x["status"] == "untested" and x["where"] != "home"])
+        untested=[x["package"] for x in emk if x["status_by_where"]["emkay"] == "untested"])
     print(f"package index for the control panel: {index} packages")
     by = {}
     for s in skills:
         by[s["category"]] = by.get(s["category"], 0) + 1
     print(f"{len(skills)} skills: " + ", ".join(f"{k} {v}" for k, v in sorted(by.items()))
           + f"; built in {sum(s['status'] == 'builtin' for s in skills)}"
-          + f"; Emkay Home only {sum(s['where'] == 'home' for s in skills)}"
-          + f", Emkay only {sum(s['where'] == 'emkay' for s in skills)}"
-          + f"; left out (does not work in a browser): {', '.join(hidden) or 'none'}")
+          + f"; Emkay Home only {sum(s['where'] == ['home'] for s in skills)}"
+          + f", Emkay only {sum(s['where'] == ['emkay'] for s in skills)}"
+          + f"; left out (works nowhere it was tried): {', '.join(hidden) or 'none'}")
 
 
 

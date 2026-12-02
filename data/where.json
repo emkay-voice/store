@@ -1,10 +1,10 @@
 {
  "_about": [
-  "Where a skill or plugin belongs. Every package not listed runs on both: on an Emkay on its own (in the browser) and on Emkay Home.",
-  "home: needs the house - it talks to devices on the local network or needs a machine that runs all the time. The store sends you to Emkay Home's control panel instead of installing it in the browser, and it is not in the package index for Emkay's own control panel.",
+  "Where a skill or plugin belongs when the tests cannot tell. Everything else is placed by the tests: the one in Emkay (data/compat.json) and the one on a real OVOS (data/compat-home.json); see tools/build.py where_of().",
+  "home: needs the house - it talks to devices on the local network or needs a machine that runs all the time - even if it loads in the browser.",
   "emkay: only makes sense in the browser (the browser's own voice, sensors and so on).",
   "prefixes: every package whose name starts with one of these.",
-  "left_out: never in the store, with why. Not tested either."
+  "left_out: never in the store, with why, and not tested (Home Assistant's skills; skills for special hardware)."
  ],
  "home": [
   "ovos-skill-home",
@@ -21,6 +21,8 @@
  "emkay_prefixes": [],
  "left_out": {
   "skill-homeassistant": "Home Assistant goes through Emkay's own connection (Hvor skal Emkay tænke? -> Home Assistant's Assist) and Emkay Home's home (ovos-PHAL-plugin-home with the Home Assistant brand)",
-  "neon-homeassistant-skill": "as skill-homeassistant"
+  "neon-homeassistant-skill": "as skill-homeassistant",
+  "ovos-skill-mark1-ctrl": "for the Mark 1's own hardware",
+  "ovos-skill-boot-finished": "Emkay ships it switched off; a normal OVOS has it already"
  }
 }
