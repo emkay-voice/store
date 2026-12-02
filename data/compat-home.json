@@ -54,7 +54,7 @@
  },
  "ovos-tts-plugin-coqui": {
   "status": "broken",
-  "reason": "does not work here: ```",
+  "reason": "does not work here: ImportError: From Pytorch 2.9, the torchcodec library is required for audio IO, but it was not found in your environment. You can install it with Coqui's `codec` extra: ``` pip install coqui-tts[codec]",
   "kind": "tts",
   "version": "0.2.0",
   "tested": "2026-12-02",
