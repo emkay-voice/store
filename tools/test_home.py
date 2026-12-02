@@ -179,7 +179,7 @@ PLUGIN_GROUPS = {"tts": "opm.tts", "stt": "opm.stt", "translate": "opm.lang.tran
 
 #: run inside the container: load the package's plugin and use it once
 PLUGIN_CHECK = r'''
-import json, resource, sys, time, traceback
+import json, resource, sys, time
 from importlib.metadata import distribution
 pkg, group, kind = sys.argv[1:4]
 out = {}
@@ -222,8 +222,9 @@ try:
     if note:
         out["note"] = note
 except Exception as e:
-    lines = traceback.format_exc().strip().splitlines()
-    out = {"status": "broken", "reason": f"does not work here: {lines[-1][:300]}"}
+    # the error itself, on one line (a message may span lines, or be markdown)
+    msg = " ".join(str(e).split()).strip("`").strip()
+    out = {"status": "broken", "reason": f"does not work here: {type(e).__name__}: {msg}"[:300]}
 print(json.dumps(out))
 '''
 
