@@ -95,8 +95,11 @@ const answeredBy = (sid) => `import builtins, json
 # message, and the pipeline speaks for it)
 hits = [s for s in builtins._emkay_seen
         if ('"speak"' in s or 'skill.handler.start' in s or '.response"' in s) and ${JSON.stringify(sid)} in s]
+# and whether it showed something on the screen meanwhile (#14)
+screen = any(('"gui.page.show"' in s or '"gui.value.set"' in s) and ${JSON.stringify(sid)} in s
+             for s in builtins._emkay_seen)
 builtins._emkay_seen.clear()
-json.dumps(len(hits))`;
+json.dumps({"n": len(hits), "screen": screen})`;
 
 /** Known browser limits, said plainly ("ClientConnectorDNSError(ConnectionKey(host='x'..." is not). */
 function plain(reason) {
@@ -502,15 +505,16 @@ hand_over(lambda: boot.bus().emit(Message("ovos.pip.install", {"packages": [${JS
     if (provider) log(`  a ${provider} provider`);
 
     await b.py(COLLECT);
-    let answered = 0;
+    let answered = 0, screen = false;
     for (const ex of c.examples) {
       await b.js(`window.emkay.call("say", {text: ${JSON.stringify(ex)}}); true`);
       await sleep(15000);
-      const n = Number(await b.py(answeredBy(sid)));
-      log(`  "${ex}": ${n ? "answered" : "not answered"} by it`);
-      if (n) { answered++; break; }   // one is enough
+      const r = JSON.parse(await b.py(answeredBy(sid)));
+      screen ||= r.screen;
+      log(`  "${ex}": ${r.n ? "answered" : "not answered"} by it${r.screen ? ", on the screen too" : ""}`);
+      if (r.n) { answered++; break; }   // one is enough
     }
-    if (answered) return result({ status: "works", reason: "" });
+    if (answered) return result({ status: "works", reason: "", ...(screen ? { screen: true } : {}) });
 
     // what a browser does not allow shows in the log, examples or not
     const bad = trouble(b, installedAt, sid);

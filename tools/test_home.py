@@ -150,6 +150,16 @@ def wait_loaded(bus, baseline, deadline):
     return new
 
 
+def showed(bus, mark, skill_ids) -> bool:
+    """Whether one of skill_ids put something on the screen since mark (#14)."""
+    for m in bus.since(mark):
+        data, ctx = m.get("data") or {}, m.get("context") or {}
+        if m.get("type") in ("gui.page.show", "gui.value.set") and \
+                {data.get("__from"), ctx.get("skill_id")} & set(skill_ids):
+            return True
+    return False
+
+
 def ask(bus, utterance, skill_ids, wait=25):
     """Whether one of skill_ids handled or spoke for this utterance."""
     # as speech-to-text gives it: lower case, no punctuation ("Tell me your IP
@@ -260,9 +270,11 @@ def test(c, bus, baseline, conf_dir):
         return {"status": "works", "reason": "", "note": "loads without errors; it has no examples of its own"}
     # its intents are registered and trained a while after it shows up in the
     # list: ask again for a couple of minutes before giving up
+    mark = bus.mark()
     for _ in range(8):
         if any(ask(bus, e, new) for e in c["examples"]):
-            return {"status": "works", "reason": ""}
+            time.sleep(3)   # its screen comes with or right after its answer
+            return {"status": "works", "reason": "", **({"screen": True} if showed(bus, mark, new) else {})}
         time.sleep(15)
     return {"status": "untested", "reason": "loads, but did not answer its own examples here"}
 
