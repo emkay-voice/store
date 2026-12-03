@@ -2,6 +2,7 @@
  "_doc": "The store's categories. A skill goes into the first category in 'order' whose words occur (at a word start) in its name, package name, description or tags; 'overrides' place a package by hand; 'klondike' maps klondike-mercantile's own category when no word matched. Labels are in locale/<lang>/category.<name>.dialog. 'names' give a package without a proper name in its manifest a readable one (others are made from the package name). 'descriptions' give a package whose manifest has none (or just its name) an English description.",
  "order": [
   "reading",
+  "health",
   "music",
   "home",
   "learning",
@@ -155,6 +156,22 @@
    "sleep",
    "hangup",
    "doublecheck"
+  ],
+  "health": [
+   "exercise",
+   "exercises",
+   "workout",
+   "work out",
+   "fitness",
+   "dance",
+   "dancing",
+   "yoga",
+   "pilates",
+   "stretching",
+   "breathing exercise",
+   "meditation",
+   "wellbeing",
+   "well-being"
   ]
  },
  "overrides": {
@@ -177,7 +194,9 @@
   "ovos-skill-camera": "tools",
   "neon-skill-update": "tools",
   "neon-skill-data_controls": "tools",
-  "ovos-skill-count": "tools"
+  "ovos-skill-count": "tools",
+  "ovos-skill-exercise-coach": "health",
+  "ovos-skill-dance-teacher": "health"
  },
  "klondike": {
   "entertainment": "fun",
