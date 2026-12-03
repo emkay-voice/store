@@ -7,7 +7,6 @@
   "left_out: never in the store, with why, and not tested (Home Assistant's skills; skills for special hardware)."
  ],
  "home": [
-  "ovos-skill-home",
   "ovos-PHAL-plugin-home"
  ],
  "home_prefixes": [
