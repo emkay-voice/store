@@ -1063,5 +1063,13 @@
   "kind": "skill",
   "version": "0.2.1",
   "tested": "2026-12-03"
+ },
+ "ovos-skill-dance-teacher": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a12",
+  "tested": "2026-12-03"
  }
 }
