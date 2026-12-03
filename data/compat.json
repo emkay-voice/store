@@ -1047,5 +1047,21 @@
   "kind": "skill",
   "version": "0.1.0a1",
   "tested": "2026-12-01"
+ },
+ "ovos-skill-nato-alphabet": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.2.1",
+  "tested": "2026-12-03"
+ },
+ "ovos-skill-morse-code": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.2.1",
+  "tested": "2026-12-03"
  }
 }
