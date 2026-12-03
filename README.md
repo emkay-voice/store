@@ -26,6 +26,11 @@ to say to them.
   in the store (Home Assistant's skills: Emkay reaches Home Assistant through
   its own connection and Emkay Home's home). In `skills.json`: `where` (a list
   of places) and `status_by_where`.
+- **What it has:** a skill's page says whether it brings its own page to the
+  control panel or has settings there, and whether it uses the screen –
+  from Klondike (`controlpanel.json`, `settingsmeta.json`, GUI pages or
+  calls) and from the tests, which note when a skill showed something on the
+  screen while answering (`screen` in the results).
 - **A package index for the control panel:** `store.emkay.ai/simple/` lists
   only what works, and Emkay's control panel searches it instead of all of
   PyPI. Any OVOS device can use it (`webui.pypi_index`).

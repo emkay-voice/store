@@ -329,6 +329,21 @@ function render() {
   history.replaceState(null, "", url);
 }
 
+/** What it offers besides its intents (#14): a control-panel page or
+ * settings (klondike), and the screen – seen in a test, else read from the
+ * code (klondike: its own GUI pages, or the shared ones). */
+function hasList(s) {
+  const rows = [];
+  if (s.settings === "page") rows.push(["🧩", "has.page"]);
+  else if (s.settings === "fields") rows.push(["⚙️", "has.fields"]);
+  if (s.screen) rows.push(["🖼️", "has.screen"]);
+  else if (s.gui === "own") rows.push(["🖼️", "has.gui_own"]);
+  else if (s.gui === "basic") rows.push(["🖼️", "has.gui_basic"]);
+  if (!rows.length) return "";
+  return `<h4>${esc(t("has.title"))}</h4><ul class="has">${rows.map(([i, k]) =>
+    `<li><span aria-hidden="true">${i}</span> ${esc(t(k))}</li>`).join("")}</ul>`;
+}
+
 // ------------------------------------------------------------ detail
 function openDetail(s) {
   const tx = local(s);
@@ -346,6 +361,7 @@ function openDetail(s) {
     ${s.note ? `<p class="note">${esc(t(s.note))}</p>` : ""}
     ${only(s) === "emkay" ? `<p class="note">${esc(t("where.emkay.hint"))}</p>` : ""}
     ${examples ? `<h4>${esc(t("examples"))}</h4><ul class="say">${examples}</ul>` : ""}
+    ${hasList(s)}
     ${langs ? `<h4>${esc(t("languages"))}</h4><p class="meta">${esc(langs)}</p>` : ""}
     <p class="meta">${esc(s.package)} ${esc(s.version || "")}${s.license ? ` · ${esc(s.license)}` : ""}${s.updated ? ` · ${esc(s.updated)}` : ""}
       ${s.source ? ` · <a href="${esc(s.source)}" target="_blank" rel="noopener">${esc(t("source"))}</a>` : ""}</p>

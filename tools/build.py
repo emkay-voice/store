@@ -308,6 +308,12 @@ def main():
             "reason": (c if places[0] == "emkay" else h).get("reason", ""),
             # the Home test notes what needs a strong machine
             "heavy": bool(h.get("heavy")),
+            # what it offers besides its intents (#14): from klondike, a
+            # control-panel page or settings, and its own or the shared GUI;
+            # from the tests, whether it showed something on the screen
+            "settings": s.get("settings"),
+            "gui": s.get("gui"),
+            "screen": bool(c.get("screen") or h.get("screen")),
             # a note on the skill's page: a key of the store's own texts
             # (locale/), from data/categories.json "notes"
             "note": notes.get(key, ""),
