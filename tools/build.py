@@ -316,7 +316,7 @@ def main():
             "icon": s.get("icon") if (s.get("icon") or "").startswith("https://") else None,
             "author": s.get("author"),
             "source": s.get("source"),
-            "version": s.get("pypi_version"),
+            "version": s.get("pypi_latest") or s.get("pypi_version"),
             "license": s.get("license"),
             "api_key": bool(s.get("requires_api_key")),
             "official": bool(s.get("in_ovos_store")),

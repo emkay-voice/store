@@ -126,7 +126,7 @@ def main():
         # on a real OVOS, what the browser could not run goes first
         first = 0 if home and (in_browser.get(key) or {}).get("status") == "broken" else 1
         c = compat.get(key)
-        version = s.get("pypi_version") or ""
+        version = s.get("pypi_latest") or s.get("pypi_version") or ""
         if only:
             if key not in only:
                 continue
