@@ -101,5 +101,69 @@
   "version": "0.4.3",
   "tested": "2026-12-02",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-tts-plugin-kokoro": {
+  "status": "untested",
+  "reason": "test did not finish: no result",
+  "kind": "tts",
+  "version": "0.4.1",
+  "tested": "2026-12-04",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-tts-plugin-pocket-tts": {
+  "status": "broken",
+  "reason": "does not work here: FileNotFoundError: Config file not found: /home/ovos/.venv/lib/python3.13/site-packages/pocket_tts/config/english_v2.yaml. Did you make a typo? Available languages: ['german_24l', 'english_2026-10', 'italian_24l', 'english_18m_refl_2026-10', 'english_2026-09_24l', 'dutch_24l', 's",
+  "kind": "tts",
+  "version": "0.2.0",
+  "tested": "2026-12-04",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-skill-about": {
+  "status": "broken",
+  "reason": "does not install: error: Failed to build `lxml==4.5.2`",
+  "kind": "skill",
+  "version": "1.0.4",
+  "tested": "2026-12-04",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-skill-caffeinewiz": {
+  "status": "broken",
+  "reason": "does not install: error: No solution found when resolving dependencies",
+  "kind": "skill",
+  "version": "3.0.0",
+  "tested": "2026-12-04",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-skill-communication": {
+  "status": "broken",
+  "reason": "does not install: error: Failed to build `lxml==4.5.2`",
+  "kind": "skill",
+  "version": "0.2.1a1",
+  "tested": "2026-12-04",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-skill-messaging": {
+  "status": "broken",
+  "reason": "does not install: error: Failed to build `lxml==4.5.2`",
+  "kind": "skill",
+  "version": "0.0.2a10",
+  "tested": "2026-12-04",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-skill-speed_test": {
+  "status": "broken",
+  "reason": "does not install: error: Failed to build `lxml==4.5.2`",
+  "kind": "skill",
+  "version": "2.0.0",
+  "tested": "2026-12-04",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-skill-update": {
+  "status": "broken",
+  "reason": "does not install: error: Failed to build `lxml==4.5.2`",
+  "kind": "skill",
+  "version": "3.1.3a2",
+  "tested": "2026-12-04",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
