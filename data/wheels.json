@@ -19,7 +19,10 @@
   "sherpa_onnx",
   "psutil",
   "scikit-learn",
-  "pocketsphinx>=0.1.3"
+  "pocketsphinx>=0.1.3",
+  "vosk",
+  "pywhispercpp",
+  "ctranslate2<5,>=4.0"
  ],
  "not_pure": {}
 }
