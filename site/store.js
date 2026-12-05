@@ -161,23 +161,56 @@ function showCategory(cat) {
 }
 
 // ------------------------------------------------------------ pieces
-/** The skill's icon on a light tile (as an app icon), or its initial on its
- * category's colour when it has none. */
+/** Generic line icons for skills and plugins that have no icon of their own:
+ * one per plugin kind (a voice, listening, a pipeline, a media provider ...),
+ * one per skill category, and a plain skill/plugin icon for the rest - rather
+ * than an initial, which is "O" for nearly every ovos-... package. */
+const GLYPHS = {
+  // plugin kinds
+  tts: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9a3.5 3.5 0 0 1 0 6M19 6.5a7 7 0 0 1 0 11"/>',
+  stt: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
+  translate: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  lang_detect: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  solver: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
+  pipeline: '<circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6h2a4 4 0 0 1 4 4v0a2 2 0 0 0 2 2h2M7 18h2a4 4 0 0 0 4-4v0a2 2 0 0 1 2-2"/>',
+  media_provider: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
+  // skill categories
+  reading: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>',
+  music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  learning: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+  productivity: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 15h8"/>',
+  information: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+  fun: '<circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 0 0 8 0M9 9.5v.5M15 9.5v.5"/>',
+  tools: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+  // anything else
+  skill: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+  plugin: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v4"/>',
+};
+/** Which generic icon fits: the plugin's kind, else the skill's category. */
+function glyphKey(s) {
+  const kind = s.kind || "skill";
+  if (kind !== "skill") return GLYPHS[kind] ? kind : "plugin";
+  return GLYPHS[s.category] ? s.category : "skill";
+}
+const glyph = (key) => `<svg viewBox="0 0 24 24" aria-hidden="true">${GLYPHS[key] || GLYPHS.skill}</svg>`;
+
+/** The skill's icon on a light tile (as an app icon), or a generic icon for
+ * its kind/category on the category's colour when it has none. */
 function icon(s, big = false) {
-  const tx = local(s);
-  const letter = esc((tx.name || s.package)[0]?.toUpperCase() || "•");
+  const key = glyphKey(s);
   const cls = `icon cat-${s.category}${big ? " big" : ""}`;
   return s.icon
-    ? `<div class="${cls} img"><img src="${esc(s.icon)}" alt="" loading="lazy" data-letter="${letter}"></div>`
-    : `<div class="${cls}">${letter}</div>`;
+    ? `<div class="${cls} img"><img src="${esc(s.icon)}" alt="" loading="lazy" data-glyph="${key}"></div>`
+    : `<div class="${cls}">${glyph(key)}</div>`;
 }
-/** A broken icon link turns into the initial (no inline handlers: CSP-friendly). */
+/** A broken icon link turns into the generic icon (no inline handlers: CSP-friendly). */
 addEventListener("error", (e) => {
   const img = e.target;
-  if (img.tagName === "IMG" && img.dataset.letter) {
+  if (img.tagName === "IMG" && img.dataset.glyph) {
     const tile = img.parentElement;
     tile.classList.remove("img");
-    tile.textContent = img.dataset.letter;
+    tile.innerHTML = glyph(img.dataset.glyph);
   }
 }, true);
 

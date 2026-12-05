@@ -172,11 +172,13 @@ main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 40px; }
 .pill.home { background: rgba(255, 179, 71, .15); color: #ffc677; text-transform: none; letter-spacing: 0; }
 .pill.home:hover { background: rgba(255, 179, 71, .28); color: #ffc677; }
 
-/* icons as app icons: a rounded tile; pictures on a light tile, initials on the category's colour */
+/* icons as app icons: a rounded tile; pictures on a light tile, generic line icons on the category's colour */
 .icon { width: 52px; height: 52px; border-radius: 14px; font-size: 22px; color: #fff; }
 .icon.big { width: 72px; height: 72px; border-radius: 18px; font-size: 32px; }
 .icon.img { background: linear-gradient(160deg, #f4f7fb, #d9e2ec); }
 .icon.img img { width: 66%; height: 66%; }
+.icon svg { width: 56%; height: 56%; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round; }
 .icon.cat-reading { background: linear-gradient(160deg, #8e5cf7, #5a2fc2); }
 .icon.cat-music { background: linear-gradient(160deg, #ff5e7e, #c2185b); }
 .icon.cat-home { background: linear-gradient(160deg, #2bc0e4, #1e78c8); }
