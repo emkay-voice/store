@@ -183,14 +183,53 @@ const GLYPHS = {
   information: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
   fun: '<circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 0 0 8 0M9 9.5v.5M15 9.5v.5"/>',
   tools: '<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+  // more plugin kinds, recognised by kind or package name (glyphKey)
+  phal: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  control_panel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h4M7 16h7M15 13h2"/>',
+  wake_word: '<path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-5.5 1.5"/><path d="M10 9a2 2 0 0 1 4 0c0 1.5-2 2-2 3.5"/>',
+  vad: '<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2M21 12h0"/>',
+  audio_transformer: '<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/><path d="M17 4l3 3-3 3"/>',
+  transformer: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+  media_output: '<rect x="6" y="3" width="12" height="18" rx="2"/><circle cx="12" cy="14" r="3.5"/><path d="M12 7v.5"/>',
+  persona: '<path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/>',
+  gui: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  stream_extractor: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   // anything else
   skill: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
   plugin: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v4"/>',
 };
-/** Which generic icon fits: the plugin's kind, else the skill's category. */
+/** Package-name patterns for plugin kinds the store has no kind for (yet):
+ * PHAL, control-panel pages, wake words, transformers ... First match wins. */
+const NAME_GLYPHS = [
+  [/control-?panel|controlpanel/, "control_panel"],
+  [/phal/, "phal"],
+  [/media-provider/, "media_provider"],
+  [/media-output|audio-plugin|audio-backend|media-plugin/, "media_output"],
+  [/audio-transformer/, "audio_transformer"],
+  [/(dialog|utterance|metadata|intent)-transformer|transformer/, "transformer"],
+  [/wake-?word|ww-plugin|hotword|precise|openwakeword|vosk-ww/, "wake_word"],
+  [/vad/, "vad"],
+  [/stream-extractor|ocp-.*-plugin/, "stream_extractor"],
+  [/persona|chat-plugin|llm/, "persona"],
+  [/solver|common-query/, "solver"],
+  [/translate|lang-detect|detect-plugin/, "translate"],
+  [/tts/, "tts"],
+  [/stt|asr/, "stt"],
+  [/pipeline/, "pipeline"],
+  [/gui/, "gui"],
+  [/calendar/, "calendar"],
+  [/home-plugin|homeassistant|home-assistant/, "home"],
+];
+/** Which generic icon fits: the plugin's kind (or what its package name
+ * says it is), else the skill's category. */
 function glyphKey(s) {
   const kind = s.kind || "skill";
-  if (kind !== "skill") return GLYPHS[kind] ? kind : "plugin";
+  if (kind !== "skill") {
+    if (GLYPHS[kind]) return kind;
+    const name = String(s.package || "").toLowerCase().replace(/_/g, "-");
+    return NAME_GLYPHS.find(([re]) => re.test(name))?.[1] || "plugin";
+  }
   return GLYPHS[s.category] ? s.category : "skill";
 }
 const glyph = (key) => `<svg viewBox="0 0 24 24" aria-hidden="true">${GLYPHS[key] || GLYPHS.skill}</svg>`;
