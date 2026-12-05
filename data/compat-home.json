@@ -165,5 +165,69 @@
   "version": "3.1.3a2",
   "tested": "2026-12-04",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-stt-plugin-chromium": {
+  "status": "broken",
+  "reason": "installs, but registers no stt plugin",
+  "kind": "stt",
+  "version": "0.1.2",
+  "tested": "2026-12-05",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-translate-server-plugin": {
+  "status": "works",
+  "reason": "",
+  "kind": "translate",
+  "version": "0.0.11a1",
+  "tested": "2026-12-05",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-tts-plugin-edge-tts": {
+  "status": "works",
+  "reason": "",
+  "kind": "tts",
+  "version": "0.3.5a2",
+  "tested": "2026-12-05",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-intercom": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.2.0a2",
+  "tested": "2026-12-05",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-skill-data_controls": {
+  "status": "broken",
+  "reason": "does not install: error: No solution found when resolving dependencies",
+  "kind": "skill",
+  "version": "2.1.0",
+  "tested": "2026-12-05",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-skill-support_helper": {
+  "status": "broken",
+  "reason": "does not install: error: No solution found when resolving dependencies",
+  "kind": "skill",
+  "version": "1.3.0",
+  "tested": "2026-12-05",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-gguf-plugin": {
+  "status": "broken",
+  "reason": "does not install: error: Failed to build `llama-cpp-python==0.3.38`",
+  "kind": "lang_detect",
+  "version": "1.2.8a1",
+  "tested": "2026-12-05",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-lang-detector-fasttext-plugin": {
+  "status": "broken",
+  "reason": "does not install: error: Failed to build `fasttext==0.9.3`",
+  "kind": "lang_detect",
+  "version": "0.1.3a8",
+  "tested": "2026-12-05",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
