@@ -57,7 +57,7 @@ T = {
  "lang.label": {"en-us": "Language", "da-dk": "Sprog", "de-de": "Sprache", "fr-fr": "Langue", "it-it": "Lingua", "es-es": "Idioma", "gl-es": "Lingua", "ca-es": "Llengua", "eu-es": "Hizkuntza", "pt-pt": "Idioma", "pt-br": "Idioma", "nl-nl": "Taal"},
 }
 
-LANG_NAMES = {"en-us": "English", "da-dk": "Dansk", "de-de": "Deutsch", "fr-fr": "Français", "it-it": "Italiano", "es-es": "Español", "gl-es": "Galego", "ca-es": "Català", "eu-es": "Euskara", "pt-pt": "Português (PT)", "pt-br": "Português (BR)", "nl-nl": "Nederlands"}
+LANG_NAMES = {"en-us": "English", "da-dk": "Dansk", "de-de": "Deutsch", "fr-fr": "Français", "it-it": "Italiano", "es-es": "Español", "gl-es": "Galego", "ca-es": "Català", "eu-es": "Euskara", "pt-pt": "Português (PT)", "pt-br": "Português (BR)", "nl-nl": "Nederlands", "sv-se": "Svenska", "nb-no": "Norsk bokmål"}
 
 for key, by_lang in T.items():
     for lang, text in by_lang.items():

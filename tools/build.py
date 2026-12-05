@@ -47,10 +47,11 @@ EMKAY = "https://app.emkay.ai/build.json"
 #: (emkay-voice/emkay-home#51)
 HOME = "https://raw.githubusercontent.com/emkay-voice/emkay-home/main/emkay_home/profile/skills.list"
 
-#: The languages Emkay supports (80 % or more on ovos-localize), as Emkay's
+#: The languages Emkay supports (80 % or more on ovos-localize, plus Swedish
+#: and Norwegian Bokmål – emkay-voice/design's languages.json), as Emkay's
 #: locale folders name them. The store speaks these.
 LANGS = ["en-us", "da-dk", "de-de", "fr-fr", "it-it", "es-es", "gl-es", "ca-es",
-         "eu-es", "pt-pt", "pt-br", "nl-nl"]
+         "eu-es", "pt-pt", "pt-br", "nl-nl", "sv-se", "nb-no"]
 
 
 #: the store shelf for each plugin kind the test can try
