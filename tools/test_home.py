@@ -191,7 +191,9 @@ PLUGIN_GROUPS = {"tts": "opm.tts", "stt": "opm.stt", "translate": "opm.lang.tran
                  "chat": "opm.solver.chat", "home": "opm.home", "calendar": "opm.calendar",
                  "panel_page": "opm.control_panel.page",
                  "transformer": "opm.transformer.audio,opm.transformer.dialog,opm.transformer.text,"
-                                "opm.transformer.metadata,opm.transformer.intent,opm.transformer.tts"}
+                                "opm.transformer.metadata,opm.transformer.intent,opm.transformer.tts",
+                 "wake_word": "opm.wake_word,mycroft.plugin.wake_word", "vad": "opm.VAD,ovos.plugin.VAD",
+                 "microphone": "opm.microphone"}
 
 #: run inside the container: load the package's plugin and use it once
 PLUGIN_CHECK = r'''
@@ -231,6 +233,30 @@ try:
     elif kind == "solver":
         r = cls(config={}).spoken_answer("what is the capital of france", lang="en")
         assert r, "it gave no answer"
+    elif kind == "wake_word":
+        # a second of silence: it must take the audio and not wake on it
+        p = cls("hey mycroft", config={})
+        for _ in range(16):
+            p.update(b"\0\0" * 1024)
+        assert not p.found_wake_word(), "it woke up on silence"
+        note = "listens, and does not wake on silence; not tried on the wake word itself"
+    elif kind == "vad":
+        # silence must be silence; frame sizes differ (webrtcvad 10-30 ms,
+        # silero 512 samples), so the first size it takes counts
+        p = cls(config={})
+        said, last = None, None
+        for samples in (480, 512, 1024, 1600):
+            try:
+                said = p.is_silence(b"\0\0" * samples)
+                break
+            except Exception as e:
+                last = e
+        if said is None:
+            raise last
+        assert said, "it heard speech in silence"
+        note = "hears silence as silence; not tried on speech"
+    elif kind == "microphone":
+        note = "loads without errors; the test machine has no microphone to try"
     else:
         note = "loads without errors (this kind is only checked for loading)"
     out = {"status": "works", "reason": "", "seconds": round(time.time() - t),
@@ -245,6 +271,12 @@ print(json.dumps(out))
 '''
 
 
+#: a plugin that wants a server address, a key or a model chosen first is not
+#: broken: it needs setting up, which a test cannot do for the user
+SET_UP_FIRST = re.compile(r"missing from .*config|not configured|no (api[ _-]?)?key|api[ _-]?key"
+                          r"|requires? (an? )?(url|host|server)|no model|model (path|file) |model_path", re.I)
+
+
 def check_plugin(c):
     if c.get("api_key"):
         return {"status": "untested", "reason": "installs; needs an API key to try"}
@@ -256,6 +288,9 @@ def check_plugin(c):
         out = {"status": "untested", "reason": f"test did not finish: {why(r.stderr.splitlines(), 'no result')}"}
     if out.pop("seconds", 0) > HEAVY_SECONDS or out.pop("mb", 0) > HEAVY_MB:
         out["heavy"] = True
+    if out.get("status") == "broken" and SET_UP_FIRST.search(out.get("reason", "")):
+        out = {"status": "untested", "reason": "needs to be set up first: "
+               + out["reason"].removeprefix("does not work here: ")}
     return out
 
 

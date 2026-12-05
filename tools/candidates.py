@@ -45,7 +45,10 @@ PLUGIN_KINDS = {"TTS Plugin": "tts", "STT Plugin": "stt", "Translate Plugin": "t
                 # imports): what they do needs a house, a calendar or the panel
                 "Home Plugin": "home", "Calendar Plugin": "calendar",
                 "Page Plugin": "panel_page", "Chat Plugin": "chat",
-                "Transformer Plugin": "transformer"}
+                "Transformer Plugin": "transformer",
+                # Emkay Home only (data/where.json): the listener's parts
+                "Wake Word Plugin": "wake_word", "Vad Plugin": "vad",
+                "Microphone Plugin": "microphone"}
 
 
 def kind_of(s):
@@ -133,8 +136,11 @@ def main():
         if key in seen or key in builtin:
             continue
         seen.add(key)
-        if home and where_of(key, where, "untested", "untested") == ["emkay"]:
+        placed = where_of(key, where, "untested", "untested")
+        if home and placed == ["emkay"]:
             continue                       # only makes sense in the browser
+        if not home and placed == ["home"]:
+            continue                       # needs the house (home brands, wake words ...)
         # on a real OVOS, what the browser could not run goes first
         first = 0 if home and (in_browser.get(key) or {}).get("status") == "broken" else 1
         c = compat.get(key)

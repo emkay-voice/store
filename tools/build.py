@@ -57,7 +57,8 @@ LANGS = ["en-us", "da-dk", "de-de", "fr-fr", "it-it", "es-es", "gl-es", "ca-es",
 PLUGIN_CATEGORIES = {"tts": "voices", "stt": "listening", "translate": "language",
                      "lang_detect": "language", "solver": "answers", "pipeline": "pipelines",
                      "media_provider": "music", "chat": "answers", "home": "home",
-                     "calendar": "productivity", "transformer": "helpers", "panel_page": "panel"}
+                     "calendar": "productivity", "transformer": "helpers", "panel_page": "panel",
+                     "wake_word": "listening", "vad": "listening", "microphone": "listening"}
 
 
 def load(source: str):

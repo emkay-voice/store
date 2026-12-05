@@ -241,7 +241,21 @@
   "ovos-control-panel-network": "Network page",
   "ovos-solver-aiml-plugin": "AIML chat",
   "ovos-solver-rivescript-plugin": "RiveScript chat",
-  "ovos_solver_failure_plugin": "Polite \"I don't know\""
+  "ovos_solver_failure_plugin": "Polite \"I don't know\"",
+  "ovos-ww-plugin-openwakeword": "openWakeWord",
+  "ovos-ww-plugin-microwakeword": "microWakeWord",
+  "ovos-ww-plugin-pocketsphinx": "PocketSphinx wake word",
+  "ovos-ww-plugin-vosk": "Vosk wake word",
+  "ovos-ww-plugin-wakeforge": "WakeForge",
+  "ovos-vad-plugin-silero": "Silero voice activity",
+  "ovos-vad-plugin-webrtcvad": "WebRTC voice activity",
+  "ovos-vad-plugin-energy": "Energy voice activity",
+  "ovos-vad-plugin-noise": "Noise voice activity",
+  "ovos-vad-plugin-precise": "Precise voice activity",
+  "ovos_microphone_plugin_alsa": "ALSA microphone",
+  "ovos-microphone-plugin-pyaudio": "PyAudio microphone",
+  "ovos_microphone_plugin_sounddevice": "Sounddevice microphone",
+  "ovos-microphone-plugin-files": "Audio files as microphone"
  },
  "descriptions": {}
 }

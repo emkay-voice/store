@@ -12,7 +12,10 @@
   "ovos-control-panel-network"
  ],
  "home_prefixes": [
-  "ovos-home-plugin-"
+  "ovos-home-plugin-",
+  "ovos-ww-plugin-",
+  "ovos-vad-plugin-",
+  "ovos-microphone-plugin-"
  ],
  "emkay": [
   "ovos-audio-plugin-browser",
