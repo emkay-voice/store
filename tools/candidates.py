@@ -75,7 +75,7 @@ def taken(s) -> bool:
         return False
     if norm(s["package_name"]) in left_out():   # data/where.json: never in the store
         return False
-    if "concept" in (s.get("tags") or []):   # a concept repo (design: guide/repo.md)
+    if "concept" in (s.get("tags") or []):   # the topic concept (design: guide/repo.md)
         return False
     if s.get("tier") == 1:
         return True
