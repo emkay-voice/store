@@ -48,7 +48,9 @@ PLUGIN_KINDS = {"TTS Plugin": "tts", "STT Plugin": "stt", "Translate Plugin": "t
                 "Transformer Plugin": "transformer",
                 # Emkay Home only (data/where.json): the listener's parts
                 "Wake Word Plugin": "wake_word", "Vad Plugin": "vad",
-                "Microphone Plugin": "microphone"}
+                "Microphone Plugin": "microphone",
+                # only those in data/where.json "phal" (taken())
+                "PHAL Plugin": "phal"}
 
 
 def kind_of(s):
@@ -90,6 +92,12 @@ def taken(s) -> bool:
         return False
     if "concept" in (s.get("tags") or []):   # the topic concept (design: guide/repo.md)
         return False
+    # PHAL: only what a user picks for themselves (data/where.json "phal"),
+    # not a device's own plumbing; and only what really is one (klondike
+    # also files ovos-peer-persona-plugin as a PHAL plugin)
+    if kind_of(s) == "phal":
+        from build import where_rules as w
+        return norm(s["package_name"]) in w().get("phal", [])
     if s.get("tier") == 1:
         return True
     return (kind_of(s) == "media_provider" and s.get("tier") == 2
@@ -141,6 +149,8 @@ def main():
             continue                       # only makes sense in the browser
         if not home and placed == ["home"]:
             continue                       # needs the house (home brands, wake words ...)
+        if key in where.get("hardware", {}):
+            continue                       # the test machines have no such hardware
         # on a real OVOS, what the browser could not run goes first
         first = 0 if home and (in_browser.get(key) or {}).get("status") == "broken" else 1
         c = compat.get(key)

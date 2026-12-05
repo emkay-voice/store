@@ -4,12 +4,16 @@
   "home: needs the house - it talks to devices on the local network or needs a machine that runs all the time - even if it loads in the browser.",
   "emkay: only makes sense in the browser (the browser's own voice, sensors and so on).",
   "prefixes: every package whose name starts with one of these.",
-  "left_out: never in the store, with why, and not tested (Home Assistant's skills; skills for special hardware)."
+  "left_out: never in the store, with why, and not tested (Home Assistant's skills; skills for special hardware).",
+  "phal: the PHAL plugins the store offers - the ones a user picks for themselves. Most PHAL plugins are a device's own plumbing that a distribution installs (system, volume, network, wallpaper, notifications ...), and those stay out.",
+  "hardware: PHAL plugins for a piece of hardware, with its name (a name, not a sentence: it is shown in every language). They are Emkay Home only, never tested (the test machines have no such hardware), and the store says what they need instead of a test verdict."
  ],
  "home": [
   "ovos-PHAL-plugin-home",
   "ovos-control-panel-mark1",
-  "ovos-control-panel-network"
+  "ovos-control-panel-network",
+  "ovos-phal-plugin-hotkeys",
+  "ovos-phal-sensors"
  ],
  "home_prefixes": [
   "ovos-home-plugin-",
@@ -31,5 +35,38 @@
   "neon-homeassistant-skill": "as skill-homeassistant",
   "ovos-skill-mark1-ctrl": "for the Mark 1's own hardware",
   "ovos-skill-boot-finished": "Emkay ships it switched off; a normal OVOS has it already"
+ },
+ "phal": [
+  "ovos-phal-plugin-aiy-v2",
+  "ovos-phal-plugin-brightness-control-rpi",
+  "ovos-phal-plugin-browser",
+  "ovos-phal-plugin-calendar",
+  "ovos-phal-plugin-camera",
+  "ovos-phal-plugin-dotstar",
+  "ovos-phal-plugin-gpsd",
+  "ovos-phal-plugin-ha-link",
+  "ovos-phal-plugin-home",
+  "ovos-phal-plugin-hotkeys",
+  "ovos-phal-plugin-mac",
+  "ovos-phal-plugin-midi",
+  "ovos-phal-plugin-mk1",
+  "ovos-phal-plugin-mk2-fan-control",
+  "ovos-phal-plugin-netpolicy",
+  "ovos-phal-plugin-peers",
+  "ovos-phal-plugin-sync",
+  "ovos-phal-plugin-ww-led",
+  "ovos-phal-sensors",
+  "phal-plugin-save-conversations"
+ ],
+ "hardware": {
+  "ovos-phal-plugin-mk1": "Mycroft Mark 1",
+  "ovos-phal-plugin-mk2-fan-control": "Mycroft Mark II",
+  "ovos-phal-plugin-brightness-control-rpi": "Raspberry Pi + DSI/HDMI display",
+  "ovos-phal-plugin-dotstar": "DotStar LEDs (ReSpeaker HAT)",
+  "ovos-phal-plugin-camera": "Webcam / Pi Camera",
+  "ovos-phal-plugin-aiy-v2": "Google AIY Voice Kit V2",
+  "ovos-phal-plugin-gpsd": "GPS (gpsd)",
+  "ovos-phal-plugin-ww-led": "GPIO LED",
+  "ovos-phal-plugin-mac": "macOS"
  }
 }

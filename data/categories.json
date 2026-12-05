@@ -255,7 +255,27 @@
   "ovos_microphone_plugin_alsa": "ALSA microphone",
   "ovos-microphone-plugin-pyaudio": "PyAudio microphone",
   "ovos_microphone_plugin_sounddevice": "Sounddevice microphone",
-  "ovos-microphone-plugin-files": "Audio files as microphone"
+  "ovos-microphone-plugin-files": "Audio files as microphone",
+  "ovos-PHAL-plugin-home": "The home (lights, heat, scenes)",
+  "ovos-PHAL-plugin-calendar": "Household calendar and lists",
+  "ovos-PHAL-plugin-peers": "Peers (share with the house)",
+  "ovos-PHAL-plugin-sync": "My Emkay sync",
+  "ovos-PHAL-plugin-netpolicy": "Network policy",
+  "ovos-phal-plugin-ha-link": "Home Assistant link",
+  "ovos-phal-plugin-midi": "MIDI instrument",
+  "ovos-PHAL-plugin-hotkeys": "Hotkeys",
+  "ovos-PHAL-sensors": "Device sensors in Home Assistant",
+  "phal-plugin-save-conversations": "Save conversations",
+  "ovos-phal-plugin-browser": "The browser as the device",
+  "ovos-PHAL-plugin-mk1": "Mark 1 faceplate",
+  "ovos-PHAL-plugin-mk2-fan-control": "Mark II fan control",
+  "ovos-PHAL-plugin-brightness-control-rpi": "Raspberry Pi screen brightness",
+  "ovos-PHAL-plugin-dotstar": "DotStar LEDs",
+  "ovos-PHAL-plugin-camera": "Camera",
+  "ovos-phal-plugin-aiy-v2": "Google AIY Voice Kit V2",
+  "ovos-phal-plugin-gpsd": "GPS location (gpsd)",
+  "ovos-phal-plugin-ww-led": "Listening LED",
+  "ovos-phal-plugin-mac": "macOS system and volume"
  },
  "descriptions": {}
 }

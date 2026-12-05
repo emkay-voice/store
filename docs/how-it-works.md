@@ -1,6 +1,6 @@
 # How the store works, and how to make your own
 
-This store answers one question for every OVOS skill (and soon plugin): *does
+This store answers one question for every OVOS skill and plugin: *does
 it work on this kind of device?* Here the device is
 [Emkay](https://app.emkay.ai), OVOS in a browser, but nothing in the method is
 tied to a browser. Fork it, point it at your device, and you have a store that
@@ -135,6 +135,7 @@ settings) and then used by Emkay's own code, not called directly.
 | Media provider | OCP's MediaProviders (`opm.media.provider`, klondike's "Provider Plugin" named `*-media-provider-*`), which replace the old OCP search skills. Emkay loads a new one into the running OCP right after the install: works if OCP has it and OCP's own provider search finds something with a playable address for its examples or for "news", "jazz", "radio" or "music". Finding nothing (it may need setting up) leaves it `untested`. Listed under Music |
 | Transformer, home brand, calendar source, chat, control-panel page | only loaded: its entry point (`opm.transformer.*`, `opm.home`, `opm.calendar`, `opm.solver.chat`, `opm.control_panel.page`) imports without errors. What they do needs a house, a calendar, the panel restarted or a whole conversation. Transformers are found by name (`*-transformer*`), since klondike files audio transformers as "Audio Plugin" and TTS transformers as "TTS Plugin". Home brands are Emkay Home only (`data/where.json`), and so are the Mark 1 and network pages. Listed under Behind the scenes, Smart home, Everyday, Answers and Control panel pages |
 | Wake word, VAD, microphone | Emkay Home only (`data/where.json`), so only the test on a real OVOS tries them. A wake word gets a second of silence and must take it without waking; a VAD must hear silence as silence (in the first frame size it accepts); a microphone is only loaded, as the test machine has none. One that wants a model or other setting first is `untested`, "needs to be set up first". Listed under Listening |
+| PHAL | only those in `data/where.json` `phal`: the ones a user picks for themselves (the home, calendar, peers, sync, network policy, Home Assistant link, MIDI …). A device's own plumbing that a distribution installs (system, volume, network, wallpaper, notifications …) stays out. Only loaded, like the other load-only kinds. Plugins for a piece of hardware (`data/where.json` `hardware`: Mark 1, Mark II, AIY, DotStar, a camera …) are Emkay Home only and never tested, since the test machines have no such hardware; the store shows "Needs <hardware>" instead of a verdict. Listed under Device & system |
 
 A plugin that needs an API key (klondike's `requires_api_key`) is installed
 and loaded but cannot be tried: `untested`, "needs an API key to try". So is
@@ -171,10 +172,8 @@ overwrites or retries them.
 
 ## Planned
 
-- **More plugin kinds** (#15): PHAL plugins from a curated list, hardware ones
-  only under Emkay Home with what they need. Tools, infrastructure and AI
-  building blocks (memory, embeddings, retrieval …) stay out: nobody "gets"
-  those.
+- **Brand logos for plugins**: home brands etc. should show their brand's own
+  logo (from the plugin's pyproject), as skills show theirs.
 - **"Works for me" / "Doesn't work"** buttons in the store that open a
   prefilled issue, so users' experience becomes overrides.
 

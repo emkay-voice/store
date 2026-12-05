@@ -69,6 +69,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 40px; }
 .tag.lang-miss { color: var(--warn); }
 .tag.where-home { background: rgba(255, 179, 71, .15); color: #ffc677; }
 .tag.heavy { background: #1a2430; color: var(--warn); }
+.tag.hardware { background: rgba(255, 179, 71, .12); color: #ffc677; }
 .tag.where-emkay { background: rgba(30, 155, 255, .12); color: #9fd2ff; }
 .empty { color: var(--muted); padding: 40px 0; text-align: center; grid-column: 1 / -1; }
 
@@ -195,10 +196,11 @@ main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 40px; }
 .icon.cat-pipelines { background: linear-gradient(160deg, #b0b8c8, #5b6478); }
 .icon.cat-helpers { background: linear-gradient(160deg, #9aa7ff, #5d4bb8); }
 .icon.cat-panel { background: linear-gradient(160deg, #6fc3a8, #2f7d68); }
+.icon.cat-device { background: linear-gradient(160deg, #8fb2c9, #3d5a73); }
 .icon.img.cat-reading, .icon.img.cat-music, .icon.img.cat-home, .icon.img.cat-learning, .icon.img.cat-productivity,
 .icon.img.cat-information, .icon.img.cat-fun, .icon.img.cat-tools, .icon.img.cat-other,
 .icon.img.cat-voices, .icon.img.cat-listening, .icon.img.cat-language, .icon.img.cat-answers,
-.icon.img.cat-pipelines, .icon.img.cat-helpers, .icon.img.cat-panel { background: linear-gradient(160deg, #f4f7fb, #d9e2ec); }
+.icon.img.cat-pipelines, .icon.img.cat-helpers, .icon.img.cat-panel, .icon.img.cat-device { background: linear-gradient(160deg, #f4f7fb, #d9e2ec); }
 
 /* detail: an app page */
 .dhead { display: flex; gap: 16px; align-items: center; margin-bottom: 12px; }

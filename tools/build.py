@@ -58,7 +58,8 @@ PLUGIN_CATEGORIES = {"tts": "voices", "stt": "listening", "translate": "language
                      "lang_detect": "language", "solver": "answers", "pipeline": "pipelines",
                      "media_provider": "music", "chat": "answers", "home": "home",
                      "calendar": "productivity", "transformer": "helpers", "panel_page": "panel",
-                     "wake_word": "listening", "vad": "listening", "microphone": "listening"}
+                     "wake_word": "listening", "vad": "listening", "microphone": "listening",
+                     "phal": "device"}
 
 
 def load(source: str):
@@ -205,6 +206,8 @@ def where_rules() -> dict:
         "emkay": {norm(p) for p in w.get("emkay", [])},
         "emkay_prefixes": [norm(p) for p in w.get("emkay_prefixes", [])],
         "left_out": {norm(p): why for p, why in w.get("left_out", {}).items()},
+        "phal": {norm(p) for p in w.get("phal", [])},
+        "hardware": {norm(p): what for p, what in w.get("hardware", {}).items()},
     }
 
 
@@ -219,7 +222,7 @@ def where_of(key, w, emkay_status, home_status):
     for that test: most of what is broken in the browser is broken
     everywhere (old pins), and the store should not offer it until we know.
     """
-    if key in w["home"] or any(key.startswith(p) for p in w["home_prefixes"]):
+    if key in w["home"] or key in w.get("hardware", {}) or any(key.startswith(p) for p in w["home_prefixes"]):
         return ["home"]
     if key in w["emkay"] or any(key.startswith(p) for p in w["emkay_prefixes"]):
         return ["emkay"]
@@ -310,6 +313,8 @@ def main():
             "reason": (c if places[0] == "emkay" else h).get("reason", ""),
             # the Home test notes what needs a strong machine
             "heavy": bool(h.get("heavy")),
+            # a PHAL plugin for a piece of hardware: what it needs (data/where.json)
+            "hardware": where.get("hardware", {}).get(key, ""),
             # what it offers besides its intents (#14): from klondike, a
             # control-panel page or settings, and its own or the shared GUI;
             # from the tests, whether it showed something on the screen
