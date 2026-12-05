@@ -75,6 +75,8 @@ def taken(s) -> bool:
         return False
     if norm(s["package_name"]) in left_out():   # data/where.json: never in the store
         return False
+    if "concept" in (s.get("tags") or []):   # a concept repo (design: guide/repo.md)
+        return False
     if s.get("tier") == 1:
         return True
     return (kind_of(s) == "media_provider" and s.get("tier") == 2
