@@ -22,7 +22,8 @@
   "pocketsphinx>=0.1.3",
   "vosk",
   "pywhispercpp",
-  "ctranslate2<5,>=4.0"
+  "ctranslate2<5,>=4.0",
+  "psutil>=5"
  ],
  "not_pure": {}
 }

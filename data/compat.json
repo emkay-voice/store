@@ -18,8 +18,8 @@
   "screen": true,
   "panel": true,
   "kind": "skill",
-  "version": "2.0.0a7",
-  "tested": "2026-12-04"
+  "version": "2.1.1a1",
+  "tested": "2026-12-05"
  },
  "ovos-skill-cmd": {
   "status": "broken",
@@ -66,18 +66,20 @@
   "tested": "2026-11-16"
  },
  "ovos-skill-application-launcher": {
-  "status": "broken",
-  "reason": "does not install: Failed: error in pip subprocess",
-  "panel": true,
-  "version": "0.5.14",
-  "tested": "2026-11-16"
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here; not in the store's package index (it was broken before)",
+  "panel": false,
+  "kind": "skill",
+  "version": "0.14.0a1",
+  "tested": "2026-12-05"
  },
  "ovos-skill-iss-location": {
   "status": "works",
   "reason": "",
   "panel": true,
-  "version": "0.2.16",
-  "tested": "2026-11-16"
+  "kind": "skill",
+  "version": "0.8.1a1",
+  "tested": "2026-12-05"
  },
  "ovos-skill-confucius-quotes": {
   "status": "works",
@@ -119,28 +121,28 @@
  },
  "ovos-stt-plugin-onnx-asr": {
   "status": "works",
-  "reason": "the settings panel failed: ",
+  "reason": "",
   "note": "heard \"What time is it?\"",
-  "panel": false,
+  "panel": true,
   "kind": "stt",
-  "version": "0.0.1",
-  "tested": "2026-11-18"
+  "version": "1.0.1a4",
+  "tested": "2026-12-05"
  },
  "ovos-tts-plugin-coqui": {
   "status": "broken",
-  "reason": "does not install: Failed: error in pip subprocess",
-  "panel": true,
+  "reason": "does not install: ERROR: psutil>=5 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "tts",
-  "version": "0.2.0",
-  "tested": "2026-11-16"
+  "version": "0.2.2a10",
+  "tested": "2026-12-05"
  },
  "ovos-skill-moviemaster": {
   "status": "works",
   "reason": "",
   "panel": true,
   "kind": "skill",
-  "version": "0.0.12",
-  "tested": "2026-11-16"
+  "version": "0.7.4a1",
+  "tested": "2026-12-05"
  },
  "ovos-tts-plugin-cotovia": {
   "status": "broken",
@@ -670,11 +672,11 @@
  },
  "ovos-skill-ddg": {
   "status": "broken",
-  "reason": "installs, but does not load: no skill appeared",
-  "panel": true,
+  "reason": "installs, but does not load: no skill appeared; not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "skill",
-  "version": "0.3.7",
-  "tested": "2026-11-23"
+  "version": "0.7.0a1",
+  "tested": "2026-12-05"
  },
  "ovos-skill-personal": {
   "status": "broken",
@@ -1077,5 +1079,13 @@
   "kind": "skill",
   "version": "0.1.0a12",
   "tested": "2026-12-03"
+ },
+ "ovos-skill-house-persona": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here; not in the store's package index (it was broken before)",
+  "panel": false,
+  "kind": "skill",
+  "version": "0.0.1a1",
+  "tested": "2026-12-05"
  }
 }
