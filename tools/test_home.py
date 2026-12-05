@@ -185,7 +185,13 @@ def ask(bus, utterance, skill_ids, wait=25):
 # ------------------------------------------------------------ plugins
 PLUGIN_GROUPS = {"tts": "opm.tts", "stt": "opm.stt", "translate": "opm.lang.translate",
                  "lang_detect": "opm.lang.detect", "solver": "opm.solver.question",
-                 "pipeline": "opm.pipeline", "media_provider": "opm.media.provider"}
+                 "pipeline": "opm.pipeline", "media_provider": "opm.media.provider",
+                 # only loaded (the PLUGIN_CHECK's last branch): what they do
+                 # needs a house, a calendar, the panel or a conversation
+                 "chat": "opm.solver.chat", "home": "opm.home", "calendar": "opm.calendar",
+                 "panel_page": "opm.control_panel.page",
+                 "transformer": "opm.transformer.audio,opm.transformer.dialog,opm.transformer.text,"
+                                "opm.transformer.metadata,opm.transformer.intent,opm.transformer.tts"}
 
 #: run inside the container: load the package's plugin and use it once
 PLUGIN_CHECK = r'''
@@ -194,7 +200,7 @@ from importlib.metadata import distribution
 pkg, group, kind = sys.argv[1:4]
 out = {}
 try:
-    eps = [e for e in distribution(pkg).entry_points if e.group == group]
+    eps = [e for e in distribution(pkg).entry_points if e.group in group.split(",")]
     if not eps:
         print(json.dumps({"status": "broken", "reason": f"installs, but registers no {kind} plugin"})); sys.exit()
     t = time.time()
@@ -226,7 +232,7 @@ try:
         r = cls(config={}).spoken_answer("what is the capital of france", lang="en")
         assert r, "it gave no answer"
     else:
-        note = "loads; not tried on a sentence"
+        note = "loads without errors (this kind is only checked for loading)"
     out = {"status": "works", "reason": "", "seconds": round(time.time() - t),
            "mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024}
     if note:

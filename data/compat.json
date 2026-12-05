@@ -999,14 +999,6 @@
   "version": "0.0.1",
   "tested": "2026-11-28"
  },
- "ovos-tts-transformer-sox-plugin": {
-  "status": "broken",
-  "reason": "installs, but registers no tts plugin; the settings panel does not install this kind of plugin yet",
-  "panel": false,
-  "kind": "tts",
-  "version": "0.0.0a4",
-  "tested": "2026-11-28"
- },
  "ovos-skill-recipe-helper": {
   "status": "works",
   "reason": "",

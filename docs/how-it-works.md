@@ -133,6 +133,7 @@ settings) and then used by Emkay's own code, not called directly.
 | Solver | loaded by ovos-plugin-manager as a persona or common query skill loads it: works if the answer to "What is the capital of France?" has "Paris" in it |
 | Pipeline | Emkay places it in the pipeline and ovos-core loads it right after the install (see below): works if it is loaded and placed, "what time is it" is still answered, and it matches one of its own example phrases (ovos-core's "<plugin> match" log line). Without examples (a classifier, a switchboard) it works if it is placed, "what time is it" is still answered and nothing in the log is refused |
 | Media provider | OCP's MediaProviders (`opm.media.provider`, klondike's "Provider Plugin" named `*-media-provider-*`), which replace the old OCP search skills. Emkay loads a new one into the running OCP right after the install: works if OCP has it and OCP's own provider search finds something with a playable address for its examples or for "news", "jazz", "radio" or "music". Finding nothing (it may need setting up) leaves it `untested`. Listed under Music |
+| Transformer, home brand, calendar source, chat, control-panel page | only loaded: its entry point (`opm.transformer.*`, `opm.home`, `opm.calendar`, `opm.solver.chat`, `opm.control_panel.page`) imports without errors. What they do needs a house, a calendar, the panel restarted or a whole conversation. Transformers are found by name (`*-transformer*`), since klondike files audio transformers as "Audio Plugin" and TTS transformers as "TTS Plugin". Home brands are Emkay Home only (`data/where.json`), and so are the Mark 1 and network pages. Listed under Behind the scenes, Smart home, Everyday, Answers and Control panel pages |
 
 A plugin that needs an API key (klondike's `requires_api_key`) is installed
 and loaded but cannot be tried: `untested`, "needs an API key to try". So is
@@ -169,10 +170,10 @@ overwrites or retries them.
 
 ## Planned
 
-- **More plugin kinds**: transformers, VAD and wake words, each with its own
-  check (see *Plugins*).
-  Plugins for hardware, media backends, microphones and GUIs make no sense in
-  a browser and are left out.
+- **More plugin kinds** (#15): wake words, VAD and microphones for Emkay
+  Home next, then PHAL plugins from a curated list, hardware ones only under
+  Emkay Home with what they need. Tools, infrastructure and AI building blocks
+  (memory, embeddings, retrieval …) stay out: nobody "gets" those.
 - **"Works for me" / "Doesn't work"** buttons in the store that open a
   prefilled issue, so users' experience becomes overrides.
 

@@ -56,7 +56,8 @@ LANGS = ["en-us", "da-dk", "de-de", "fr-fr", "it-it", "es-es", "gl-es", "ca-es",
 #: the store shelf for each plugin kind the test can try
 PLUGIN_CATEGORIES = {"tts": "voices", "stt": "listening", "translate": "language",
                      "lang_detect": "language", "solver": "answers", "pipeline": "pipelines",
-                     "media_provider": "music"}
+                     "media_provider": "music", "chat": "answers", "home": "home",
+                     "calendar": "productivity", "transformer": "helpers", "panel_page": "panel"}
 
 
 def load(source: str):

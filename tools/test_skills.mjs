@@ -184,6 +184,24 @@ const GROUPS = {
   lang_detect: ["opm.lang.detect", "neon.plugin.lang.detect"],
   solver: ["opm.solver.question", "neon.plugin.solver"], pipeline: ["opm.pipeline"],
   media_provider: ["opm.media.provider"],
+  chat: ["opm.solver.chat"], home: ["opm.home"], calendar: ["opm.calendar"],
+  panel_page: ["opm.control_panel.page"],
+  transformer: ["opm.transformer.audio", "opm.transformer.dialog", "opm.transformer.text",
+    "opm.transformer.metadata", "opm.transformer.intent", "opm.transformer.tts",
+    "neon.plugin.audio", "neon.plugin.text"],
+};
+
+/** Kinds the test only loads: what they do needs a house (home brands), a
+ *  calendar to read, the panel restarted or a whole conversation, so "works"
+ *  here means their code imports in Emkay without errors. */
+const LOAD_ONLY = ["chat", "home", "calendar", "panel_page", "transformer"];
+const loadCheck = async (b, id, c) => {
+  const r = await run(b, `from importlib.metadata import distribution
+ep = next(e for e in distribution(${JSON.stringify(c.package)}).entry_points
+          if e.name == ${JSON.stringify(id)} and e.group in ${JSON.stringify(GROUPS[c.kind])})
+ep.load()
+"ok"`);
+  return r.error ? { ok: false, reason: r.error } : { ok: true, note: "loads without errors (this kind is only checked for loading)" };
 };
 
 /** Choose `id` in the `language` section, as OVOS' translation and detection factories read it. */
@@ -386,7 +404,7 @@ async function checkPlugin(b, c, pkg) {
   if (!ids.length) return { status: "broken", reason: `installs, but registers no ${c.kind} plugin` };
   log(`  ${c.kind} plugin ${ids[0]}`);
   if (c.api_key) return { status: "untested", reason: "installs; needs an API key to try" };
-  const r = await CHECKS[c.kind](b, ids[0], c);
+  const r = await (LOAD_ONLY.includes(c.kind) ? loadCheck : CHECKS[c.kind])(b, ids[0], c);
   log(`  ${r.ok ? "passed" : r.ok === null ? "not decided" : "failed"}: ${r.note || r.reason}`);
   if (r.ok) return { status: "works", reason: "", note: r.note };
   if (r.ok === null) return { status: "untested", reason: r.reason };

@@ -40,7 +40,12 @@ RETEST_REASONS = re.compile(r"has no examples to try|\[object Object\]|\{\"raw\"
 #: come as their checks are written (see tools/test_skills.mjs, CHECKS)
 PLUGIN_KINDS = {"TTS Plugin": "tts", "STT Plugin": "stt", "Translate Plugin": "translate",
                 "Detect Plugin": "lang_detect", "Solver Plugin": "solver",
-                "Pipeline Plugin": "pipeline"}
+                "Pipeline Plugin": "pipeline",
+                # the test only sees that these load (their entry point
+                # imports): what they do needs a house, a calendar or the panel
+                "Home Plugin": "home", "Calendar Plugin": "calendar",
+                "Page Plugin": "panel_page", "Chat Plugin": "chat",
+                "Transformer Plugin": "transformer"}
 
 
 def kind_of(s):
@@ -54,6 +59,11 @@ def kind_of(s):
     name = s.get("package_name") or s.get("name") or ""
     if s.get("component_type") == "Provider Plugin" and "media-provider" in name:
         return "media_provider"
+    # transformers by their name: klondike files audio transformers as
+    # "Audio Plugin" (with the audio backends) and TTS transformers as "TTS
+    # Plugin" (ovos-tts-transformer-sox-plugin), where the TTS check would fail
+    if "-transformer" in name.replace("_", "-").lower():
+        return "transformer"
     return PLUGIN_KINDS.get(s.get("component_type"))
 
 
