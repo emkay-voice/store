@@ -60,7 +60,7 @@ PLUGIN_CATEGORIES = {"tts": "voices", "stt": "listening", "translate": "language
                      "media_provider": "music", "chat": "answers", "home": "home",
                      "calendar": "productivity", "transformer": "helpers", "panel_page": "panel",
                      "wake_word": "listening", "vad": "listening", "microphone": "listening",
-                     "phal": "device"}
+                     "phal": "device", "adventure": "fun"}
 
 
 def load(source: str):

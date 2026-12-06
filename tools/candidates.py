@@ -50,7 +50,10 @@ PLUGIN_KINDS = {"TTS Plugin": "tts", "STT Plugin": "stt", "Translate Plugin": "t
                 "Wake Word Plugin": "wake_word", "Vad Plugin": "vad",
                 "Microphone Plugin": "microphone",
                 # only those in data/where.json "phal" (taken())
-                "PHAL Plugin": "phal"}
+                "PHAL Plugin": "phal",
+                # ovos-skill-adventure's adventures (entry point ovos.adventure):
+                # data for that skill, only loaded; they need it installed
+                "Adventure Plugin": "adventure"}
 
 
 def kind_of(s):

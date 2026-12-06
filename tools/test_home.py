@@ -193,7 +193,8 @@ PLUGIN_GROUPS = {"tts": "opm.tts", "stt": "opm.stt", "translate": "opm.lang.tran
                  "transformer": "opm.transformer.audio,opm.transformer.dialog,opm.transformer.text,"
                                 "opm.transformer.metadata,opm.transformer.intent,opm.transformer.tts",
                  "wake_word": "opm.wake_word,mycroft.plugin.wake_word", "vad": "opm.VAD,ovos.plugin.VAD",
-                 "microphone": "opm.microphone", "phal": "opm.phal,opm.phal.admin"}
+                 "microphone": "opm.microphone", "phal": "opm.phal,opm.phal.admin",
+                 "adventure": "ovos.adventure"}
 
 #: run inside the container: load the package's plugin and use it once
 PLUGIN_CHECK = r'''
