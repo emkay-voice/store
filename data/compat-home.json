@@ -229,5 +229,69 @@
   "version": "0.1.3a8",
   "tested": "2026-12-05",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "phal-plugin-save-conversations": {
+  "status": "broken",
+  "reason": "installs, but registers no phal plugin",
+  "kind": "phal",
+  "version": "0.2.5",
+  "tested": "2026-12-06",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-audio-transformer-plugin-ggwave": {
+  "status": "broken",
+  "reason": "does not install: error: [Errno 2] No such file or directory: 'g++'",
+  "kind": "transformer",
+  "version": "1.1.0a3",
+  "tested": "2026-12-06",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-solver-bm25-plugin": {
+  "status": "broken",
+  "reason": "does not work here: RuntimeError: All OVOS Translate servers are down!",
+  "kind": "solver",
+  "version": "0.1.4a1",
+  "tested": "2026-12-06",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-stt-plugin-citrinet": {
+  "status": "broken",
+  "reason": "does not install: error: Failed to build `numpy==1.26.4`",
+  "kind": "stt",
+  "version": "0.1.1a12",
+  "tested": "2026-12-06",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-stt-plugin-nemo": {
+  "status": "broken",
+  "reason": "does not install: error: [Errno 2] No such file or directory: 'gcc'",
+  "kind": "stt",
+  "version": "0.2.6a11",
+  "tested": "2026-12-06",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-stt-plugin-pocketsphinx": {
+  "status": "broken",
+  "reason": "installs, but registers no stt plugin",
+  "kind": "stt",
+  "version": "0.1.1",
+  "tested": "2026-12-06",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos_stt_plugin_wav2vec": {
+  "status": "broken",
+  "reason": "does not work here: ImportError: TorchCodec is required for load_with_torchcodec. Please install torchcodec to use this function.",
+  "kind": "stt",
+  "version": "0.3.3a8",
+  "tested": "2026-12-06",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-stt-plugin-whisper-lm": {
+  "status": "broken",
+  "reason": "does not install: error: Failed to build `kenlm==0.3.0`",
+  "kind": "stt",
+  "version": "0.0.6a11",
+  "tested": "2026-12-06",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
