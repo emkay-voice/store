@@ -23,7 +23,10 @@
   "vosk",
   "pywhispercpp",
   "ctranslate2<5,>=4.0",
-  "psutil>=5"
+  "psutil>=5",
+  "orjson",
+  "ggwave<1.0.0,>=0.4.2",
+  "torchaudio>=2.1.0"
  ],
  "not_pure": {}
 }

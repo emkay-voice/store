@@ -1079,5 +1079,73 @@
   "kind": "skill",
   "version": "0.0.1a1",
   "tested": "2026-12-05"
+ },
+ "phal-plugin-save-conversations": {
+  "status": "broken",
+  "reason": "does not install: ERROR: orjson has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "phal",
+  "version": "0.2.5",
+  "tested": "2026-12-06"
+ },
+ "ovos-audio-transformer-plugin-ggwave": {
+  "status": "broken",
+  "reason": "does not install: ERROR: ggwave<1.0.0,>=0.4.2 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
+  "panel": true,
+  "kind": "transformer",
+  "version": "1.1.0a3",
+  "tested": "2026-12-06"
+ },
+ "ovos-bidirectional-translation-plugin": {
+  "status": "works",
+  "reason": "the settings panel does not install this kind of plugin yet",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "panel": false,
+  "kind": "transformer",
+  "version": "0.1.6a1",
+  "tested": "2026-12-06"
+ },
+ "ovos-skill-adventure": {
+  "status": "works",
+  "reason": "not in the store's package index (it was broken before)",
+  "panel": false,
+  "kind": "skill",
+  "version": "0.1.0a6",
+  "tested": "2026-12-06"
+ },
+ "ovos-skill-hygge": {
+  "status": "works",
+  "reason": "not in the store's package index (it was broken before)",
+  "screen": true,
+  "panel": false,
+  "kind": "skill",
+  "version": "0.1.0a2",
+  "tested": "2026-12-06"
+ },
+ "ovos-audio-transformer-plugin-speechbrain-langdetect": {
+  "status": "broken",
+  "reason": "does not install: ERROR: torchaudio>=2.1.0 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
+  "panel": true,
+  "kind": "transformer",
+  "version": "0.0.3a1",
+  "tested": "2026-12-06"
+ },
+ "ovos-calendar-plugin-ics": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "panel": true,
+  "kind": "calendar",
+  "version": "0.1.0",
+  "tested": "2026-12-06"
+ },
+ "ovos-control-panel-media": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "panel": true,
+  "kind": "panel_page",
+  "version": "0.1.0a5",
+  "tested": "2026-12-06"
  }
 }
