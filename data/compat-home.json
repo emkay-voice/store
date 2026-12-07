@@ -293,5 +293,74 @@
   "version": "0.0.6a11",
   "tested": "2026-12-06",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-tts-plugin-audio8": {
+  "status": "works",
+  "reason": "",
+  "mb": 6384,
+  "heavy": true,
+  "kind": "tts",
+  "version": "0.2.0",
+  "tested": "2026-12-07",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "skill-mac-application-launcher": {
+  "status": "broken",
+  "reason": "does not install: error: No solution found when resolving dependencies",
+  "kind": "skill",
+  "version": "1.0.6",
+  "tested": "2026-12-07",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "skill-meal-plan": {
+  "status": "broken",
+  "reason": "does not install: error: No solution found when resolving dependencies",
+  "kind": "skill",
+  "version": "2.2.4",
+  "tested": "2026-12-07",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "skill-musicassistant": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "kind": "skill",
+  "version": "1.0.3",
+  "tested": "2026-12-07",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-voices-of-tomorrow": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here",
+  "kind": "skill",
+  "version": "0.2.0",
+  "tested": "2026-12-07",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-skill-core_ready": {
+  "status": "broken",
+  "reason": "does not install: error: No solution found when resolving dependencies",
+  "kind": "skill",
+  "version": "0.3.0",
+  "tested": "2026-12-07",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-opds-books": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "kind": "skill",
+  "version": "0.1.1",
+  "tested": "2026-12-07",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-audio-transformer-plugin-speechbrain-langdetect": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "transformer",
+  "version": "0.0.4a1",
+  "tested": "2026-12-07",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
