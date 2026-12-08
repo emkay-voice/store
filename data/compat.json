@@ -1212,5 +1212,72 @@
   "kind": "skill",
   "version": "0.1.0a2",
   "tested": "2026-12-07"
+ },
+ "ovos-skill-kalaha": {
+  "status": "works",
+  "reason": "not in the store's package index (it was broken before)",
+  "panel": false,
+  "kind": "skill",
+  "version": "0.1.0a3",
+  "tested": "2026-12-08"
+ },
+ "ovos-dialog-normalizer-plugin": {
+  "status": "works",
+  "reason": "the settings panel does not install this kind of plugin yet",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "panel": false,
+  "kind": "transformer",
+  "version": "0.1.0a1",
+  "tested": "2026-12-08"
+ },
+ "ovos-phal-plugin-ha-link": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "panel": true,
+  "kind": "phal",
+  "version": "0.1.2",
+  "tested": "2026-12-08"
+ },
+ "ovos-PHAL-plugin-netpolicy": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "panel": true,
+  "kind": "phal",
+  "version": "0.1.1",
+  "tested": "2026-12-08"
+ },
+ "ovos_solver_failure_plugin": {
+  "status": "broken",
+  "reason": "installs, but registers no chat plugin",
+  "panel": true,
+  "kind": "chat",
+  "version": "1.0.1a2",
+  "tested": "2026-12-08"
+ },
+ "ovos-solver-aiml-plugin": {
+  "status": "broken",
+  "reason": "installs, but registers no chat plugin",
+  "panel": true,
+  "kind": "chat",
+  "version": "0.0.2a12",
+  "tested": "2026-12-08"
+ },
+ "ovos-solver-rivescript-plugin": {
+  "status": "broken",
+  "reason": "installs, but registers no chat plugin",
+  "panel": true,
+  "kind": "chat",
+  "version": "0.1.1a3",
+  "tested": "2026-12-08"
+ },
+ "ovos-tts-transformer-sox-plugin": {
+  "status": "broken",
+  "reason": "does not work here: ModuleNotFoundError: No module named 'distutils'; the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "transformer",
+  "version": "0.0.0a4",
+  "tested": "2026-12-08"
  }
 }
