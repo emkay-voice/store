@@ -288,6 +288,9 @@ function tags(s, onCard = false) {
   const out = [s.hardware ? `<span class="tag hardware">${esc(t("needs_hardware", { hw: s.hardware }))}</span>`
     : only(s) === "home" && state.place !== "home" ? "" : badge(s),
     onCard && only(s) === "home" ? "" : whereTag(s)];   // on a card its button already says it
+  // texts for children that people who work with children haven't read yet
+  // (data/categories.json "notes"): said on the card too, not only on its page
+  if (s.note === "not_reviewed.hint") out.unshift(`<span class="tag heavy">${esc(t("not_reviewed"))}</span>`);
   if (s.heavy) out.push(`<span class="tag heavy">${esc(t("heavy"))}</span>`);
   if (!speaksMine(s)) out.push(`<span class="tag lang-miss">${esc(t("not_in_lang"))}</span>`);
   if (s.api_key) out.push(`<span class="tag">${esc(t("api_key"))}</span>`);

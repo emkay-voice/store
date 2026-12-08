@@ -277,5 +277,8 @@
   "ovos-phal-plugin-ww-led": "Listening LED",
   "ovos-phal-plugin-mac": "macOS system and volume"
  },
- "descriptions": {}
+ "descriptions": {},
+ "notes": {
+  "ovos-skill-rights-teacher": "not_reviewed.hint"
+ }
 }
