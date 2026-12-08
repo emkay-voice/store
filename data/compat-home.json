@@ -362,5 +362,75 @@
   "version": "0.0.4a1",
   "tested": "2026-12-07",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-flashrank-reranker-plugin": {
+  "status": "broken",
+  "reason": "installs, but registers no solver plugin",
+  "kind": "solver",
+  "version": "0.0.3a1",
+  "tested": "2026-12-08",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos_hierarchical_knn_pipeline": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "pipeline",
+  "version": "0.0.1",
+  "tested": "2026-12-08",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-hivemind-pipeline-plugin": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "pipeline",
+  "version": "0.1.1a8",
+  "tested": "2026-12-08",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-lang-detector-classics-plugin": {
+  "status": "broken",
+  "reason": "does not work here: ModuleNotFoundError: No module named 'pycld2'",
+  "kind": "lang_detect",
+  "version": "0.0.2a4",
+  "tested": "2026-12-08",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-markov-pipeline-plugin": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "pipeline",
+  "version": "0.5.3a1",
+  "tested": "2026-12-08",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-media-provider-mass": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "media_provider",
+  "version": "0.0.1a6",
+  "tested": "2026-12-08",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-plugin-linguonnx": {
+  "status": "works",
+  "reason": "",
+  "heavy": true,
+  "kind": "lang_detect",
+  "version": "0.3.4a1",
+  "tested": "2026-12-08",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-ggwave": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "kind": "skill",
+  "version": "0.3.5a9",
+  "tested": "2026-12-08",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
