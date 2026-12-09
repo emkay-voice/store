@@ -1279,5 +1279,70 @@
   "kind": "transformer",
   "version": "0.0.0a4",
   "tested": "2026-12-08"
+ },
+ "ovos-skill-ovosblog": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.8",
+  "tested": "2026-12-09"
+ },
+ "ovos-skill-ai-teacher": {
+  "status": "works",
+  "reason": "not in the store's package index (it was broken before)",
+  "panel": false,
+  "kind": "skill",
+  "version": "0.1.0a7",
+  "tested": "2026-12-09"
+ },
+ "ovos-skill-brain-teacher": {
+  "status": "works",
+  "reason": "not in the store's package index (it was broken before)",
+  "panel": false,
+  "kind": "skill",
+  "version": "0.1.0a2",
+  "tested": "2026-12-09"
+ },
+ "ovos-skill-code-teacher": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here; not in the store's package index (it was broken before)",
+  "panel": false,
+  "kind": "skill",
+  "version": "0.1.1",
+  "tested": "2026-12-09"
+ },
+ "ovos-skill-copyright-teacher": {
+  "status": "works",
+  "reason": "not in the store's package index (it was broken before)",
+  "panel": false,
+  "kind": "skill",
+  "version": "0.1.0a2",
+  "tested": "2026-12-09"
+ },
+ "ovos-skill-day-plan": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here; not in the store's package index (it was broken before)",
+  "panel": false,
+  "kind": "skill",
+  "version": "0.1.0a1",
+  "tested": "2026-12-09"
+ },
+ "ovos-messagebus-chat-plugin": {
+  "status": "broken",
+  "reason": "installs, but registers no chat plugin; the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "chat",
+  "version": "0.1.3a1",
+  "tested": "2026-12-09"
+ },
+ "ovos-skill-pixman": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a6",
+  "tested": "2026-12-09"
  }
 }
