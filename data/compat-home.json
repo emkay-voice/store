@@ -432,5 +432,72 @@
   "version": "0.3.5a9",
   "tested": "2026-12-08",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-personal": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "1.1.0a1",
+  "tested": "2026-12-09",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-audio-recording": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.7.2a7",
+  "tested": "2026-12-09",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-speedtest": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "kind": "skill",
+  "version": "0.10.0a8",
+  "tested": "2026-12-09",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-wolfie": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "kind": "skill",
+  "version": "0.13.0a2",
+  "tested": "2026-12-09",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-ip": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "kind": "skill",
+  "version": "0.9.0a6",
+  "tested": "2026-12-09",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-messagebus-chat-plugin": {
+  "status": "broken",
+  "reason": "installs, but registers no chat plugin",
+  "kind": "chat",
+  "version": "0.1.3a1",
+  "tested": "2026-12-09",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos_solver_failure_plugin": {
+  "status": "broken",
+  "reason": "installs, but registers no chat plugin",
+  "kind": "chat",
+  "version": "1.0.1a2",
+  "tested": "2026-12-09",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-solver-hivemind-plugin": {
+  "status": "broken",
+  "reason": "installs, but registers no solver plugin",
+  "kind": "solver",
+  "version": "0.0.11a1",
+  "tested": "2026-12-09",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
