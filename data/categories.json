@@ -280,6 +280,9 @@
  "descriptions": {},
  "notes": {
   "ovos-skill-rights-teacher": "not_reviewed.hint",
-  "ovos-skill-cooking-teacher": "not_reviewed.cooking.hint"
+  "ovos-skill-cooking-teacher": "not_reviewed.cooking.hint",
+  "ovos-skill-brain-teacher": "not_reviewed.brain.hint",
+  "ovos-skill-religion-teacher": "not_reviewed.religion.hint",
+  "ovos-skill-body-teacher": "not_reviewed.body.hint"
  }
 }
