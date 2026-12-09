@@ -279,6 +279,7 @@
  },
  "descriptions": {},
  "notes": {
-  "ovos-skill-rights-teacher": "not_reviewed.hint"
+  "ovos-skill-rights-teacher": "not_reviewed.hint",
+  "ovos-skill-cooking-teacher": "not_reviewed.cooking.hint"
  }
 }
