@@ -1344,5 +1344,69 @@
   "kind": "skill",
   "version": "0.1.0a6",
   "tested": "2026-12-09"
+ },
+ "ovos-skill-wikihow": {
+  "status": "broken",
+  "reason": "does not install: ERROR: pywikihow>=0.5.7 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.7.3a3",
+  "tested": "2026-12-10"
+ },
+ "ovos-skill-body-teacher": {
+  "status": "works",
+  "reason": "not in the store's package index (it was broken before)",
+  "panel": false,
+  "kind": "skill",
+  "version": "0.1.0a7",
+  "tested": "2026-12-10"
+ },
+ "ovos-skill-cooking-teacher": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a7",
+  "tested": "2026-12-10"
+ },
+ "ovos-skill-language-teacher": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a9",
+  "tested": "2026-12-10"
+ },
+ "ovos-skill-math-teacher": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a56",
+  "tested": "2026-12-10"
+ },
+ "ovos-skill-photo-frame": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a3",
+  "tested": "2026-12-10"
+ },
+ "ovos-skill-reading-teacher": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a9",
+  "tested": "2026-12-10"
+ },
+ "ovos-skill-religion-teacher": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a4",
+  "tested": "2026-12-10"
  }
 }
