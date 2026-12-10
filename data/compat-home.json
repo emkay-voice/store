@@ -499,5 +499,71 @@
   "version": "0.0.11a1",
   "tested": "2026-12-09",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-wikihow": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here",
+  "kind": "skill",
+  "version": "0.7.3a3",
+  "tested": "2026-12-10",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-solver-aiml-plugin": {
+  "status": "broken",
+  "reason": "installs, but registers no chat plugin",
+  "kind": "chat",
+  "version": "0.0.2a12",
+  "tested": "2026-12-10",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-solver-rivescript-plugin": {
+  "status": "broken",
+  "reason": "installs, but registers no chat plugin",
+  "kind": "chat",
+  "version": "0.1.1a3",
+  "tested": "2026-12-10",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-stt-plugin-sherpa-onnx": {
+  "status": "broken",
+  "reason": "does not work here: AssertionError: encoder model missing",
+  "kind": "stt",
+  "version": "0.0.3a2",
+  "tested": "2026-12-10",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-tts-transformer-sox-plugin": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "transformer",
+  "version": "0.0.0a4",
+  "tested": "2026-12-10",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-filebrowser": {
+  "status": "broken",
+  "reason": "does not install: error: No solution found when resolving dependencies",
+  "kind": "skill",
+  "version": "0.0.3a2",
+  "tested": "2026-12-10",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-diagnostics": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.5.1a2",
+  "tested": "2026-12-10",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-core": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "pipeline",
+  "version": "3.7.27a1",
+  "tested": "2026-12-10",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
