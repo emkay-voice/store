@@ -286,6 +286,7 @@
   "ovos-skill-body-teacher": "not_reviewed.body.hint",
   "ovos-skill-tooth-teacher": "not_reviewed.tooth.hint",
   "ovos-skill-health-teacher": "not_reviewed.health.hint",
-  "ovos-skill-science-teacher": "not_reviewed.science.hint"
+  "ovos-skill-science-teacher": "not_reviewed.science.hint",
+  "ovos-skill-space-teacher": "not_reviewed.space.hint"
  }
 }
