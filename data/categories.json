@@ -284,6 +284,7 @@
   "ovos-skill-brain-teacher": "not_reviewed.brain.hint",
   "ovos-skill-religion-teacher": "not_reviewed.religion.hint",
   "ovos-skill-body-teacher": "not_reviewed.body.hint",
-  "ovos-skill-tooth-teacher": "not_reviewed.tooth.hint"
+  "ovos-skill-tooth-teacher": "not_reviewed.tooth.hint",
+  "ovos-skill-health-teacher": "not_reviewed.health.hint"
  }
 }
