@@ -1408,5 +1408,75 @@
   "kind": "skill",
   "version": "0.1.0a4",
   "tested": "2026-12-10"
+ },
+ "ovos-skill-health-teacher": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0",
+  "tested": "2026-12-11"
+ },
+ "ovos-skill-reversi": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a4",
+  "tested": "2026-12-11"
+ },
+ "ovos-skill-rights-teacher": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a5",
+  "tested": "2026-12-11"
+ },
+ "ovos-skill-science-practice": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.4",
+  "tested": "2026-12-11"
+ },
+ "ovos-skill-science-teacher": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a2",
+  "tested": "2026-12-11"
+ },
+ "ovos-skill-snakes-and-ladders": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a5",
+  "tested": "2026-12-11"
+ },
+ "ovos-skill-star-patrol": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a7",
+  "tested": "2026-12-11"
+ },
+ "ovos-skill-tooth-teacher": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0",
+  "tested": "2026-12-11"
  }
 }
