@@ -67,11 +67,11 @@
  },
  "ovos-skill-application-launcher": {
   "status": "untested",
-  "reason": "loads, but did not answer its own examples here; not in the store's package index (it was broken before)",
-  "panel": false,
+  "reason": "loads, but did not answer its own examples here",
+  "panel": true,
   "kind": "skill",
-  "version": "0.14.0a1",
-  "tested": "2026-12-05"
+  "version": "0.14.0a2",
+  "tested": "2026-12-12"
  },
  "ovos-skill-iss-location": {
   "status": "works",
@@ -145,20 +145,21 @@
   "tested": "2026-12-05"
  },
  "ovos-tts-plugin-cotovia": {
-  "status": "broken",
-  "reason": "does not work here: RuntimeError('No cotovia voices found! did you install any?')",
-  "panel": true,
+  "status": "works",
+  "reason": "not in the store's package index (it was broken before)",
+  "note": "2.5 s of speech in 3.9 s",
+  "panel": false,
   "kind": "tts",
-  "version": "0.4.3",
-  "tested": "2026-11-16"
+  "version": "0.5.0a3",
+  "tested": "2026-12-12"
  },
  "ovos-tts-plugin-kokoro": {
   "status": "broken",
-  "reason": "does not install: Failed: error in pip subprocess",
-  "panel": true,
+  "reason": "does not install: ERROR: ovos-tts-plugin-kokoro has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "tts",
-  "version": "0.4.0",
-  "tested": "2026-11-16"
+  "version": "0.4.1",
+  "tested": "2026-12-12"
  },
  "ovos-tts-plugin-pocket-tts": {
   "status": "broken",
@@ -252,11 +253,11 @@
  },
  "ovos-switchboard-pipeline-plugin": {
   "status": "broken",
-  "reason": "does not install: ERROR: scikit-learn has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
-  "panel": true,
+  "reason": "does not install: ERROR: scikit-learn has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "pipeline",
-  "version": "1.1.3",
-  "tested": "2026-11-29"
+  "version": "1.2.0",
+  "tested": "2026-12-12"
  },
  "ovos-good-manners-pipeline-plugin": {
   "status": "untested",
@@ -268,11 +269,11 @@
  },
  "ovos-translate-plugin-nllb": {
   "status": "broken",
-  "reason": "does not install: ERROR: ctranslate2 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
-  "panel": true,
+  "reason": "does not install: ERROR: ctranslate2 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "translate",
-  "version": "0.0.1",
-  "tested": "2026-11-17"
+  "version": "0.0.4a1",
+  "tested": "2026-12-12"
  },
  "ovos_tts_plugin_marytts": {
   "status": "untested",
@@ -667,8 +668,8 @@
   "note": "loads without errors; it has no examples of its own",
   "panel": true,
   "kind": "skill",
-  "version": "0.6.0a2",
-  "tested": "2026-12-04"
+  "version": "0.6.1a1",
+  "tested": "2026-12-12"
  },
  "ovos-skill-ddg": {
   "status": "broken",
@@ -1346,12 +1347,12 @@
   "tested": "2026-12-09"
  },
  "ovos-skill-wikihow": {
-  "status": "broken",
-  "reason": "does not install: ERROR: pywikihow>=0.5.7 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
-  "panel": true,
+  "status": "works",
+  "reason": "not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "skill",
   "version": "0.7.3a3",
-  "tested": "2026-12-10"
+  "tested": "2026-12-12"
  },
  "ovos-skill-body-teacher": {
   "status": "works",
@@ -1478,5 +1479,14 @@
   "kind": "skill",
   "version": "0.1.0",
   "tested": "2026-12-11"
+ },
+ "ovos-skill-trivia-quiz": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.5",
+  "tested": "2026-12-12"
  }
 }

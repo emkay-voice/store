@@ -27,7 +27,8 @@
   "orjson",
   "ggwave<1.0.0,>=0.4.2",
   "torchaudio>=2.1.0",
-  "pywikihow>=0.5.7"
+  "pywikihow>=0.5.7",
+  "ovos-tts-plugin-kokoro"
  ],
  "not_pure": {}
 }
