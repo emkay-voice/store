@@ -565,5 +565,73 @@
   "version": "3.7.27a1",
   "tested": "2026-12-10",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-ww-plugin-vosk": {
+  "status": "works",
+  "reason": "",
+  "note": "listens, and does not wake on silence; not tried on the wake word itself",
+  "kind": "wake_word",
+  "version": "0.1.13a1",
+  "tested": "2026-12-12",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-laugh": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "kind": "skill",
+  "version": "2.1.1a1",
+  "tested": "2026-12-12",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-hello-world": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "kind": "skill",
+  "version": "0.6.1a1",
+  "tested": "2026-12-12",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-stt-plugin-onnx-asr": {
+  "status": "broken",
+  "reason": "does not work here: ImportError: onnxruntime is not installed. Install the plugin with the [cpu] extra, or with the [gpu] extra for onnxruntime-gpu.",
+  "kind": "stt",
+  "version": "1.0.1a4",
+  "tested": "2026-12-12",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-tts-plugin-beepspeak": {
+  "status": "works",
+  "reason": "",
+  "kind": "tts",
+  "version": "0.1.1a1",
+  "tested": "2026-12-12",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-iss-location": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.8.1a1",
+  "tested": "2026-12-12",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-moviemaster": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.7.4a1",
+  "tested": "2026-12-12",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-good-manners-pipeline-plugin": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "pipeline",
+  "version": "0.0.3a1",
+  "tested": "2026-12-12",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
