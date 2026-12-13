@@ -69,6 +69,10 @@ cd site && python3 -m http.server 8090
 
 The site is built nightly by GitHub Actions and published on GitHub Pages.
 
+## Questions and ideas
+
+Ask, share an idea or show what you made in [Emkay Help](https://github.com/orgs/emkay-voice/discussions/categories/emkay-help) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/store/issues).
+
 ## License
 
 Apache-2.0. The skills belong to their authors, under their own licenses.
