@@ -633,5 +633,74 @@
   "version": "0.0.3a1",
   "tested": "2026-12-12",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos_microphone_plugin_sounddevice": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; the test machine has no microphone to try",
+  "kind": "microphone",
+  "version": "0.0.3a9",
+  "tested": "2026-12-13",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos_tts_plugin_marytts": {
+  "status": "untested",
+  "reason": "needs to be set up first: ValueError: 'url' missing from MaryTTS plugin config",
+  "kind": "tts",
+  "version": "0.2.1a2",
+  "tested": "2026-12-13",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-confucius-quotes": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "kind": "skill",
+  "version": "0.9.0a1",
+  "tested": "2026-12-13",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-horoscope-readings": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "kind": "skill",
+  "version": "0.2.2",
+  "tested": "2026-12-13",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-nato-alphabet": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "kind": "skill",
+  "version": "0.2.3",
+  "tested": "2026-12-13",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-PHAL-sensors": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "phal",
+  "version": "0.1.1a1",
+  "tested": "2026-12-13",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-tts-plugin-espeakng": {
+  "status": "broken",
+  "reason": "does not work here: TypeError: expected str, bytes or os.PathLike object, not NoneType",
+  "kind": "tts",
+  "version": "0.1.2a2",
+  "tested": "2026-12-13",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos_tts_plugin_server": {
+  "status": "works",
+  "reason": "",
+  "kind": "tts",
+  "version": "0.0.7a1",
+  "tested": "2026-12-13",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
