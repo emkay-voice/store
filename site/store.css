@@ -92,6 +92,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 18px 16px 40px; }
 .btn.primary { background: var(--accent); color: #fff; }
 .btn.ghost { background: #1f2a37; color: #fff; }
 .hint { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+.hint.ask { margin-top: 14px; }
 /* The Emkay DEV box (devBox in store.js): folded, and not on small screens */
 .detail details.dev { margin: 16px 0 4px; border: 1px solid #2d3a48; border-radius: 14px; padding: 10px 14px; }
 .detail details.dev summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--muted); }

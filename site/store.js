@@ -363,6 +363,29 @@ function devBox(s) {
     <p class="hint"><a href="https://dev.emkay.ai/" target="_blank" rel="noopener">${esc(t("dev.more"))}</a></p></details>`;
 }
 
+/** Where to ask about a skill (#19): the discussion category that fits it –
+ * the same mapping as emkay-voice/design's tools/questions.py, keep the two
+ * alike – and the skill's own issues for what doesn't work. A skill that isn't
+ * emkay-voice's own gets only its issues: the discussions are ours. */
+const DISCUSSIONS = "https://github.com/orgs/emkay-voice/discussions";
+const ASK_CATEGORIES = [
+  [/teacher|patient-listening/i, "teachers", "Teachers"],
+  [/^ovos-home-plugin-|PHAL-plugin-home$|^ovos-skill-home$|media-output|calendar|network-scanner/i, "smart-home", "Smart home"],
+  [/^emkay-home/i, "emkay-home-help", "Emkay Home Help"],
+  [/stt-plugin|tts-plugin|audio-plugin|audio-transformer|wakeword|stt-models/i, "plugins-voices", "Plugins & Voices"],
+  [/^ovos-skill-|^ovos-adventure-plugin-/i, "store-skills", "Store & Skills"],
+];
+function askLine(s) {
+  const m = (s.source || "").match(/^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?$/);
+  if (!m) return "";
+  const issues = `<a href="https://github.com/${esc(m[1])}/${esc(m[2])}/issues" target="_blank" rel="noopener">${esc(t("ask.issues"))}</a>`;
+  if (m[1].toLowerCase() !== "emkay-voice") return `<p class="hint ask">${issues}</p>`;
+  const [, slug, name] = ASK_CATEGORIES.find(([re]) => re.test(m[2])) || [null, "", ""];
+  const where = slug ? `${DISCUSSIONS}/categories/${slug}` : DISCUSSIONS;
+  return `<p class="hint ask">${esc(t("ask.questions"))}: <a href="${where}" target="_blank" rel="noopener">${esc(name || t("ask.discussions"))}</a>
+    · ${issues} – ${esc(t("ask.hint"))}</p>`;
+}
+
 /** Get on a skill's page: one big button at the end, after you have read what
  * the skill does, with the line saying what it does right under it. */
 function detailGet(s) {
@@ -448,7 +471,8 @@ function openDetail(s) {
     <p class="meta">${esc(s.package)} ${esc(s.version || "")}${s.license ? ` · ${esc(s.license)}` : ""}${s.updated ? ` · ${esc(s.updated)}` : ""}
       ${s.source ? ` · <a href="${esc(s.source)}" target="_blank" rel="noopener">${esc(t("source"))}</a>` : ""}</p>
     ${detailGet(s)}
-    ${devBox(s)}`;
+    ${devBox(s)}
+    ${askLine(s)}`;
   $("detail").showModal();
   const url = new URL(location);
   url.searchParams.set("skill", s.package);
