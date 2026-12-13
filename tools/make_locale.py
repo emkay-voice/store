@@ -59,14 +59,20 @@ T = {
 
 LANG_NAMES = {"en-us": "English", "da-dk": "Dansk", "de-de": "Deutsch", "fr-fr": "Français", "it-it": "Italiano", "es-es": "Español", "gl-es": "Galego", "ca-es": "Català", "eu-es": "Euskara", "pt-pt": "Português (PT)", "pt-br": "Português (BR)", "nl-nl": "Nederlands", "sv-se": "Svenska", "nb-no": "Norsk bokmål"}
 
+def folder(lang):
+    """locale/xx-YY: language lower case, region upper case (emkay-voice/design#5)."""
+    a, _, b = lang.partition("-")
+    return REPO / "locale" / (f"{a}-{b.upper()}" if b else a)
+
+
 for key, by_lang in T.items():
     for lang, text in by_lang.items():
-        f = REPO / "locale" / lang / f"{key}.dialog"
+        f = folder(lang) / f"{key}.dialog"
         f.parent.mkdir(parents=True, exist_ok=True)
         if not f.exists():
             f.write_text(text + "\n")
 for lang, name in LANG_NAMES.items():
-    f = REPO / "locale" / lang / "lang.name.dialog"
+    f = folder(lang) / "lang.name.dialog"
     if not f.exists():
         f.write_text(name + "\n")
 print("ok")
