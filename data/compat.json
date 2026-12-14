@@ -60,11 +60,12 @@
   "tested": "2026-12-13"
  },
  "ovos-skill-icanhazdadjokes": {
-  "status": "works",
-  "reason": "",
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here",
   "panel": true,
-  "version": "0.3.7",
-  "tested": "2026-11-16"
+  "kind": "skill",
+  "version": "0.27.0a1",
+  "tested": "2026-12-14"
  },
  "ovos-skill-application-launcher": {
   "status": "untested",
@@ -183,11 +184,11 @@
  },
  "neon-skill-update": {
   "status": "broken",
-  "reason": "does not install: ERROR: No matching distribution found for ovos-bus-client>=0.0.3,~=0.0; the settings panel only installs packages named ovos-*",
+  "reason": "does not install: ERROR: No matching distribution found for ovos-bus-client>=0.0.3,~=0.0; the settings panel does not install this kind of plugin yet",
   "panel": false,
   "kind": "skill",
-  "version": "3.1.2",
-  "tested": "2026-11-16"
+  "version": "3.1.3a2",
+  "tested": "2026-12-14"
  },
  "ovos-stt-plugin-chromium": {
   "status": "broken",
@@ -198,20 +199,21 @@
   "tested": "2026-11-16"
  },
  "ovos-tts-plugin-edge-tts": {
-  "status": "broken",
-  "reason": "does not work here: it opens its own network connection (to speech.platform.bing.com), which a browser does not allow",
-  "panel": true,
+  "status": "works",
+  "reason": "not in the store's package index (it was broken before)",
+  "note": "2.6 s of speech in 1.6 s",
+  "panel": false,
   "kind": "tts",
-  "version": "0.2.2",
-  "tested": "2026-11-16"
+  "version": "0.3.5a2",
+  "tested": "2026-12-14"
  },
  "skill-easter-eggs": {
   "status": "works",
-  "reason": "the settings panel only installs packages named ovos-*",
+  "reason": "not in the store's package index (it was broken before)",
   "panel": false,
   "kind": "skill",
-  "version": "1.2.5",
-  "tested": "2026-11-16"
+  "version": "1.4.0a1",
+  "tested": "2026-12-14"
  },
  "skill-monster-scanner": {
   "status": "works",
@@ -455,12 +457,12 @@
  },
  "ovos-tts-plugin-espeakng": {
   "status": "works",
-  "reason": "the settings panel failed: ",
-  "note": "2.1 s of speech in 0.7 s",
-  "panel": false,
+  "reason": "",
+  "note": "2.7 s of speech in 1.2 s",
+  "panel": true,
   "kind": "tts",
-  "version": "0.0.2",
-  "tested": "2026-11-20"
+  "version": "0.1.2a2",
+  "tested": "2026-12-14"
  },
  "ovos-gguf-plugin": {
   "status": "broken",
@@ -712,17 +714,17 @@
   "status": "broken",
   "reason": "does not work here: RuntimeError: All OVOS Translate servers are down!; the settings panel does not install this kind of plugin yet",
   "panel": false,
-  "kind": "lang_detect",
-  "version": "0.0.5",
-  "tested": "2026-11-24"
+  "kind": "translate",
+  "version": "0.0.11a1",
+  "tested": "2026-12-14"
  },
  "ovos-skill-speedtest": {
   "status": "broken",
-  "reason": "installs, but does not load: no skill appeared",
-  "panel": true,
+  "reason": "installs, but does not load: no skill appeared; not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "skill",
-  "version": "0.3.6",
-  "tested": "2026-11-24"
+  "version": "0.10.0a8",
+  "tested": "2026-12-14"
  },
  "ovos-skill-wolfie": {
   "status": "broken",
@@ -1097,11 +1099,11 @@
  },
  "ovos-audio-transformer-plugin-ggwave": {
   "status": "broken",
-  "reason": "does not install: ERROR: ggwave<1.0.0,>=0.4.2 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
-  "panel": true,
+  "reason": "does not install: ERROR: ggwave<1.0.0,>=0.4.2 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "transformer",
-  "version": "1.1.0a3",
-  "tested": "2026-12-06"
+  "version": "1.1.2a1",
+  "tested": "2026-12-14"
  },
  "ovos-bidirectional-translation-plugin": {
   "status": "works",
