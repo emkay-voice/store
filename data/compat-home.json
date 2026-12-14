@@ -702,5 +702,72 @@
   "version": "0.0.7a1",
   "tested": "2026-12-13",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos_utterance_corrections_plugin": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "transformer",
+  "version": "0.1.4a1",
+  "tested": "2026-12-14",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-vad-plugin-silero": {
+  "status": "broken",
+  "reason": "installs, but registers no wake_word plugin",
+  "kind": "wake_word",
+  "version": "0.1.5a1",
+  "tested": "2026-12-14",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-ww-plugin-openwakeword": {
+  "status": "broken",
+  "reason": "does not work here: ImportError: The 'openwakeword' package is not installed. On Python >= 3.12 a plain install fails because openwakeword requires tflite-runtime, which has no wheels for this interpreter. Install it with: pip install --no-deps \"openwakeword>=0.5.0,<1\" pip install \"ovos-ww-plugin-op",
+  "kind": "wake_word",
+  "version": "0.4.9a1",
+  "tested": "2026-12-14",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "skill-easter-eggs": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "1.4.0a1",
+  "tested": "2026-12-14",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "skill-monster-scanner": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "2.2.4",
+  "tested": "2026-12-14",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-wallpapers": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "2.8.1a2",
+  "tested": "2026-12-14",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-365tomorrows-stories": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "kind": "skill",
+  "version": "0.2.1",
+  "tested": "2026-12-14",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-andrew-lang-tales": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "kind": "skill",
+  "version": "0.2.2",
+  "tested": "2026-12-14",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
