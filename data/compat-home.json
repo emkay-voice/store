@@ -769,5 +769,73 @@
   "version": "0.2.2",
   "tested": "2026-12-14",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-arxiv-papers": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "kind": "skill",
+  "version": "0.2.1",
+  "tested": "2026-12-15",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-bechstein-tales": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "kind": "skill",
+  "version": "0.2.2",
+  "tested": "2026-12-15",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-camera": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "1.4.0a6",
+  "tested": "2026-12-15",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-cosquin-tales": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "kind": "skill",
+  "version": "0.2.2",
+  "tested": "2026-12-15",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-doublecheck": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "kind": "skill",
+  "version": "1.0.0",
+  "tested": "2026-12-15",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-fart": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "1.0.1",
+  "tested": "2026-12-15",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-geography-practice": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.1.4",
+  "tested": "2026-12-15",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-geometry-practice": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.1.4",
+  "tested": "2026-12-15",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
