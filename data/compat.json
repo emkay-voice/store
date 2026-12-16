@@ -360,10 +360,11 @@
  "ovos-skill-geometry-practice": {
   "status": "works",
   "reason": "",
+  "screen": true,
   "panel": true,
   "kind": "skill",
-  "version": "0.0.4",
-  "tested": "2026-11-18"
+  "version": "0.1.4",
+  "tested": "2026-12-16"
  },
  "ovos-skill-hangup": {
   "status": "works",
@@ -371,8 +372,8 @@
   "note": "loads without errors; it has no examples of its own",
   "panel": true,
   "kind": "skill",
-  "version": "1.0.1",
-  "tested": "2026-11-18"
+  "version": "1.0.2",
+  "tested": "2026-12-16"
  },
  "ovos-skill-holidays": {
   "status": "works",
@@ -410,10 +411,11 @@
  "ovos-skill-math-practice": {
   "status": "works",
   "reason": "",
+  "screen": true,
   "panel": true,
   "kind": "skill",
-  "version": "0.0.9",
-  "tested": "2026-11-29"
+  "version": "0.1.4",
+  "tested": "2026-12-16"
  },
  "ovos-skill-metronome": {
   "status": "works",
@@ -475,11 +477,11 @@
  },
  "ovos-lang-detector-fasttext-plugin": {
   "status": "broken",
-  "reason": "does not install: ERROR: fasttext has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; the settings panel failed: HTTP 0: the request failed: Failed to fetch",
+  "reason": "does not install: ERROR: fasttext has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; not in the store's package index (it was broken before)",
   "panel": false,
   "kind": "lang_detect",
-  "version": "0.1.2",
-  "tested": "2026-11-20"
+  "version": "0.1.3a8",
+  "tested": "2026-12-16"
  },
  "ovos-media-provider-tunein": {
   "status": "untested",
@@ -495,8 +497,8 @@
   "note": "loads without errors; it has no examples of its own",
   "panel": true,
   "kind": "skill",
-  "version": "0.1.4",
-  "tested": "2026-11-20"
+  "version": "1.9.0a1",
+  "tested": "2026-12-16"
  },
  "ovos-skill-wordnet": {
   "status": "works",
@@ -504,8 +506,8 @@
   "note": "loads without errors; it has no examples of its own",
   "panel": true,
   "kind": "skill",
-  "version": "0.2.6",
-  "tested": "2026-11-20"
+  "version": "0.15.0a1",
+  "tested": "2026-12-16"
  },
  "ovos-solver-bm25-plugin": {
   "status": "broken",
@@ -729,11 +731,11 @@
  },
  "ovos-skill-wolfie": {
   "status": "broken",
-  "reason": "installs, but does not load: no skill appeared",
-  "panel": true,
+  "reason": "installs, but does not load: no skill appeared; not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "skill",
-  "version": "0.5.8",
-  "tested": "2026-11-24"
+  "version": "0.13.0a2",
+  "tested": "2026-12-16"
  },
  "ovos-skill-white-noise": {
   "status": "works",
@@ -1069,10 +1071,11 @@
  "ovos-skill-morse-code": {
   "status": "works",
   "reason": "",
+  "screen": true,
   "panel": true,
   "kind": "skill",
-  "version": "0.2.1",
-  "tested": "2026-12-03"
+  "version": "0.2.3",
+  "tested": "2026-12-16"
  },
  "ovos-skill-dance-teacher": {
   "status": "works",
