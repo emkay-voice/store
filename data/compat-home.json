@@ -837,5 +837,73 @@
   "version": "0.1.4",
   "tested": "2026-12-15",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-hangup": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "kind": "skill",
+  "version": "1.0.2",
+  "tested": "2026-12-16",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-holidays": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.0.3",
+  "tested": "2026-12-16",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-math-practice": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.1.4",
+  "tested": "2026-12-16",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-metronome": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.0.5",
+  "tested": "2026-12-16",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-morse-code": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "kind": "skill",
+  "version": "0.2.3",
+  "tested": "2026-12-16",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-number-facts": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.6.3a1",
+  "tested": "2026-12-16",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-ovosblog": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "kind": "skill",
+  "version": "0.1.8",
+  "tested": "2026-12-16",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-bidirectional-translation-plugin": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "transformer",
+  "version": "0.1.6a1",
+  "tested": "2026-12-16",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
