@@ -905,5 +905,73 @@
   "version": "0.1.6a1",
   "tested": "2026-12-16",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos_m2v_pipeline": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "pipeline",
+  "version": "0.38.2a1",
+  "tested": "2026-12-17",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-microphone-plugin-files": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; the test machine has no microphone to try",
+  "kind": "microphone",
+  "version": "0.0.3a1",
+  "tested": "2026-12-17",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-pokepedia": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "kind": "skill",
+  "version": "1.9.0a1",
+  "tested": "2026-12-17",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-wordnet": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors; it has no examples of its own",
+  "kind": "skill",
+  "version": "0.15.0a1",
+  "tested": "2026-12-17",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-tts-plugin-ahotts": {
+  "status": "broken",
+  "reason": "does not work here: ValueError: unsupported language: en-US",
+  "kind": "tts",
+  "version": "0.2.0a4",
+  "tested": "2026-12-17",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-ww-plugin-wakeforge": {
+  "status": "broken",
+  "reason": "does not work here: ValueError: wakeforge plugin needs a 'model' ONNX path in the hotword config (train one with `wakeforge-quickstart`).",
+  "kind": "wake_word",
+  "version": "0.18.5a1",
+  "tested": "2026-12-17",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-rhythm-box": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.0.4",
+  "tested": "2026-12-17",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-sound-like": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.0.3",
+  "tested": "2026-12-17",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
