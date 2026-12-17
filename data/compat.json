@@ -511,27 +511,27 @@
  },
  "ovos-solver-bm25-plugin": {
   "status": "broken",
-  "reason": "does not work here: it reads github.com, which does not let a browser read it (CORS)",
-  "panel": true,
+  "reason": "does not work here: it reads github.com, which does not let a browser read it (CORS); not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "solver",
-  "version": "0.1.0",
-  "tested": "2026-11-20"
+  "version": "0.1.4a1",
+  "tested": "2026-12-17"
  },
  "ovos-stt-plugin-citrinet": {
   "status": "broken",
-  "reason": "does not install: ERROR: torch>=1.13.1 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
-  "panel": true,
+  "reason": "does not install: ERROR: torch>=1.13.1 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "stt",
-  "version": "0.1.0",
-  "tested": "2026-11-21"
+  "version": "0.1.1a12",
+  "tested": "2026-12-17"
  },
  "ovos-stt-plugin-nemo": {
   "status": "broken",
-  "reason": "does not install: ERROR: msgspec>=0.18.5 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
-  "panel": true,
+  "reason": "does not install: ERROR: msgspec>=0.18.5 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "stt",
-  "version": "0.2.5",
-  "tested": "2026-11-21"
+  "version": "0.2.6a11",
+  "tested": "2026-12-17"
  },
  "ovos-stt-plugin-pocketsphinx": {
   "status": "broken",
@@ -543,28 +543,28 @@
  },
  "ovos_stt_plugin_wav2vec": {
   "status": "broken",
-  "reason": "does not install: ERROR: safetensors>=0.8.0 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
-  "panel": true,
+  "reason": "does not install: ERROR: safetensors>=0.8.0 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "stt",
-  "version": "0.3.0",
-  "tested": "2026-11-21"
+  "version": "0.3.3a8",
+  "tested": "2026-12-17"
  },
  "ovos-stt-plugin-whisper-lm": {
   "status": "broken",
-  "reason": "does not install: ERROR: safetensors>=0.8.0 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser",
-  "panel": true,
+  "reason": "does not install: ERROR: safetensors>=0.8.0 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "stt",
-  "version": "0.0.5",
-  "tested": "2026-11-21"
+  "version": "0.0.6a11",
+  "tested": "2026-12-17"
  },
  "ovos-tts-plugin-ahotts": {
   "status": "works",
   "reason": "",
-  "note": "2.0 s of speech in 1.2 s",
+  "note": "2.5 s of speech in 0.9 s",
   "panel": true,
   "kind": "tts",
-  "version": "0.1.1",
-  "tested": "2026-11-21"
+  "version": "0.2.0a4",
+  "tested": "2026-12-17"
  },
  "ovos-tts-plugin-audio8": {
   "status": "broken",
@@ -616,11 +616,11 @@
  },
  "ovos-skill-days-in-history": {
   "status": "works",
-  "reason": "not in the store's package index (it was broken before)",
-  "panel": false,
+  "reason": "",
+  "panel": true,
   "kind": "skill",
-  "version": "0.3.11",
-  "tested": "2026-11-29"
+  "version": "0.10.4a1",
+  "tested": "2026-12-17"
  },
  "tts-plugin-mozilla_remote": {
   "status": "works",
@@ -641,11 +641,11 @@
  },
  "ovos-skill-voices-of-tomorrow": {
   "status": "broken",
-  "reason": "loads, but it reads 365tomorrows.com, which does not let a browser read it (CORS)",
-  "panel": true,
+  "reason": "loads, but it reads 365tomorrows.com, which does not let a browser read it (CORS); not in the store's package index (it was broken before)",
+  "panel": false,
   "kind": "skill",
-  "version": "0.1.2",
-  "tested": "2026-11-22"
+  "version": "0.2.1",
+  "tested": "2026-12-17"
  },
  "ovos-skill-dictation": {
   "status": "broken",
