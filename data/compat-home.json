@@ -973,5 +973,69 @@
   "version": "0.0.3",
   "tested": "2026-12-17",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-days-in-history": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.10.4a1",
+  "tested": "2026-12-18",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "tts-plugin-mozilla_remote": {
+  "status": "untested",
+  "reason": "needs to be set up first: ValueError: TTS URL not configured. Set 'url' or 'api_url' in config.",
+  "kind": "tts",
+  "version": "3.1.2",
+  "tested": "2026-12-18",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-tuning-fork": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.0.4",
+  "tested": "2026-12-18",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-white-noise": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.0.3",
+  "tested": "2026-12-18",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-word-of-the-day": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.8.0a3",
+  "tested": "2026-12-18",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-adventure": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.1.2",
+  "tested": "2026-12-18",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-ai-teacher": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.1.0a10",
+  "tested": "2026-12-18",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-autovolume": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.1.2",
+  "tested": "2026-12-18",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
