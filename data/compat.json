@@ -758,8 +758,8 @@
   "reason": "",
   "panel": true,
   "kind": "skill",
-  "version": "0.2.5",
-  "tested": "2026-11-24"
+  "version": "0.8.0a3",
+  "tested": "2026-12-18"
  },
  "ovos-skill-color-picker": {
   "status": "works",
@@ -1163,35 +1163,39 @@
  },
  "ovos-skill-backgammon": {
   "status": "works",
-  "reason": "not in the store's package index (it was broken before)",
-  "panel": false,
+  "reason": "",
+  "screen": true,
+  "panel": true,
   "kind": "skill",
-  "version": "0.1.0a1",
-  "tested": "2026-12-07"
+  "version": "0.1.0a4",
+  "tested": "2026-12-18"
  },
  "ovos-skill-checkers": {
   "status": "works",
-  "reason": "not in the store's package index (it was broken before)",
-  "panel": false,
+  "reason": "",
+  "screen": true,
+  "panel": true,
   "kind": "skill",
-  "version": "0.1.0a1",
-  "tested": "2026-12-07"
+  "version": "0.1.0a4",
+  "tested": "2026-12-18"
  },
  "ovos-skill-chess": {
   "status": "works",
-  "reason": "not in the store's package index (it was broken before)",
-  "panel": false,
+  "reason": "",
+  "screen": true,
+  "panel": true,
   "kind": "skill",
-  "version": "0.1.0a2",
-  "tested": "2026-12-07"
+  "version": "0.1.0a5",
+  "tested": "2026-12-18"
  },
  "ovos-skill-code-breaker": {
   "status": "works",
-  "reason": "not in the store's package index (it was broken before)",
-  "panel": false,
+  "reason": "",
+  "screen": true,
+  "panel": true,
   "kind": "skill",
-  "version": "0.1.0a2",
-  "tested": "2026-12-07"
+  "version": "0.1.0a5",
+  "tested": "2026-12-18"
  },
  "ovos-skill-drawing": {
   "status": "works",
@@ -1303,27 +1307,27 @@
  },
  "ovos-skill-ai-teacher": {
   "status": "works",
-  "reason": "not in the store's package index (it was broken before)",
-  "panel": false,
+  "reason": "",
+  "panel": true,
   "kind": "skill",
-  "version": "0.1.0a7",
-  "tested": "2026-12-09"
+  "version": "0.1.0a10",
+  "tested": "2026-12-18"
  },
  "ovos-skill-brain-teacher": {
   "status": "works",
-  "reason": "not in the store's package index (it was broken before)",
-  "panel": false,
+  "reason": "",
+  "panel": true,
   "kind": "skill",
-  "version": "0.1.0a2",
-  "tested": "2026-12-09"
+  "version": "0.1.0a5",
+  "tested": "2026-12-18"
  },
  "ovos-skill-code-teacher": {
-  "status": "untested",
-  "reason": "loads, but did not answer its own examples here; not in the store's package index (it was broken before)",
-  "panel": false,
+  "status": "works",
+  "reason": "",
+  "panel": true,
   "kind": "skill",
-  "version": "0.1.1",
-  "tested": "2026-12-09"
+  "version": "0.1.4",
+  "tested": "2026-12-18"
  },
  "ovos-skill-copyright-teacher": {
   "status": "works",
