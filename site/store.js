@@ -17,6 +17,16 @@
 
 const APP = "https://app.emkay.ai/";
 const IN_EMKAY = window.parent !== window && new URLSearchParams(location.search).get("in") === "emkay";
+// the Emkay around this frame: app.emkay.ai, or one served by a device itself (?app=<its origin>, a Mark II or a
+// Raspberry Pi with Emkay's image) – only the package's name goes there, and that Emkay asks before it installs
+const AROUND = (() => {
+  try {
+    const u = new URL(new URLSearchParams(location.search).get("app") || APP);
+    return /^https?:$/.test(u.protocol) ? u.origin : new URL(APP).origin;
+  } catch {
+    return new URL(APP).origin;
+  }
+})();
 
 // inside Emkay: "Get" goes to the Emkay around this frame, not a new tab
 if (IN_EMKAY) {
@@ -25,7 +35,7 @@ if (IN_EMKAY) {
     if (!get) return;
     e.preventDefault();
     const pkg = new URL(get.href).searchParams.get("install");
-    window.parent.postMessage({ emkayInstall: pkg }, new URL(APP).origin);
+    window.parent.postMessage({ emkayInstall: pkg }, AROUND);
   }, true);
   // the header's "Open Emkay" becomes "Back to Emkay": it closes the store
   // frame instead of opening a second Emkay
@@ -33,7 +43,7 @@ if (IN_EMKAY) {
   back.dataset.t = "back_to_emkay";
   back.addEventListener("click", (e) => {
     e.preventDefault();
-    window.parent.postMessage({ emkayClose: true }, new URL(APP).origin);
+    window.parent.postMessage({ emkayClose: true }, AROUND);
   });
   // in a page of Emkay's screen (?bare=1): the page's own title, ‹ and × lead back, and the language is
   // Emkay's (?lang), so the store's header – name, language and "Back to Emkay" – is left out
