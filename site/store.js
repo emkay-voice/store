@@ -35,6 +35,9 @@ if (IN_EMKAY) {
     e.preventDefault();
     window.parent.postMessage({ emkayClose: true }, new URL(APP).origin);
   });
+  // in a page of Emkay's screen (?bare=1): the page's own title, ‹ and × lead back, and the language is
+  // Emkay's (?lang), so the store's header – name, language and "Back to Emkay" – is left out
+  if (new URLSearchParams(location.search).get("bare") === "1") document.querySelector("header.top").hidden = true;
 }
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
