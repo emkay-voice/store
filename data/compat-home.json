@@ -1102,5 +1102,73 @@
   "version": "0.7.4a1",
   "tested": "2026-12-19",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-persona": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "pipeline",
+  "version": "0.9.4a1",
+  "tested": "2026-12-20",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-adventure-plugin-cloak-of-darkness": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "adventure",
+  "version": "0.1.1",
+  "tested": "2026-12-20",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-adventure-plugin-colossal-cave": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "adventure",
+  "version": "0.1.1",
+  "tested": "2026-12-20",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-cooking-teacher": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.1.0a9",
+  "tested": "2026-12-20",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-copyright-teacher": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.1.0a7",
+  "tested": "2026-12-20",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-dance-teacher": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.2.2",
+  "tested": "2026-12-20",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-day-plan": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "kind": "skill",
+  "version": "0.1.0a5",
+  "tested": "2026-12-20",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-drawing": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.1.3",
+  "tested": "2026-12-20",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
