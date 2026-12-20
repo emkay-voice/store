@@ -9,11 +9,14 @@
 // Install: the store is another site than Emkay (store.emkay.ai, app.emkay.ai),
 // so it cannot reach the user's Emkay itself. "Get" opens
 // app.emkay.ai/?install=<package> in this browser - where the user's Emkay
-// lives - and Emkay opens its control panel at that package, where the
-// panel's own Install button (and its own "are you sure?") does the rest.
-// If Emkay already runs in another tab, that tab gets it (app.js asks its
-// own tabs first). Shown inside Emkay (menu → Skill store: a frame with
-// ?in=emkay), "Get" posts the package to that Emkay instead.
+// lives - and Emkay shows one page with what the store says about it, where
+// to install it (here or in its house) and Install; the control panel's
+// installer does the rest (emkay#396). If Emkay already runs in another tab,
+// that tab gets it (app.js asks its own tabs first). Shown inside Emkay
+// (menu → Skill store: a frame with ?in=emkay), "Get" posts the package to
+// that Emkay instead, and that Emkay tells the store what it has installed
+// and whether it has a house (#21), so "Get" says Installed, and what belongs
+// in the house can be got too.
 
 const APP = "https://app.emkay.ai/";
 const IN_EMKAY = window.parent !== window && new URLSearchParams(location.search).get("in") === "emkay";
@@ -310,12 +313,21 @@ function tags(s, onCard = false) {
   return out.join("");
 }
 
+/** What the Emkay around this frame has (#21): the packages installed in it, and whether it has a house to install
+ * in – told by that Emkay (its app.js storeTold), package names only. null outside Emkay, or until it says. */
+let emkayHas = null;
+const pipName = (p) => String(p || "").toLowerCase().replace(/[-_.]+/g, "-");
+const installedHere = (s) => !!emkayHas?.installed.includes(pipName(s.package));
+/** Emkay installs it in its house itself (it asks here or in the house): what belongs in the house gets Get too. */
+const intoHouse = (s) => !!emkayHas?.house && (s.where || []).includes("home");
+
 /** The "Get" button as in an app store: a pill; included skills say so. */
 function getButton(s) {
   if (statusOf(s) === "builtin") return `<span class="pill done">${esc(builtinText(s, true))}</span>`;
+  if (installedHere(s)) return `<span class="pill done">${esc(t("installed"))}</span>`;
   // installed from the house's control panel, not into this browser: the
   // pill opens the skill's page, which says how
-  if (forHome(s)) return `<span class="pill home">${esc(t("where.home"))}</span>`;
+  if (forHome(s) && !intoHouse(s)) return `<span class="pill home">${esc(t("where.home"))}</span>`;
   return `<a class="pill" href="${APP}?install=${encodeURIComponent(s.package)}" data-get>${esc(t("get"))}</a>`;
 }
 
@@ -403,7 +415,8 @@ function askLine(s) {
  * the skill does, with the line saying what it does right under it. */
 function detailGet(s) {
   if (statusOf(s) === "builtin") return `<div class="dget"><span class="pill done">${esc(builtinText(s, true))}</span></div>`;
-  if (forHome(s)) return `<div class="dget"><p class="hint">${esc(t(only(s) === "home" ? "where.home.hint" : "where.home.get"))}</p>
+  if (installedHere(s)) return `<div class="dget"><span class="pill done">${esc(t("installed"))}</span></div>`;
+  if (forHome(s) && !intoHouse(s)) return `<div class="dget"><p class="hint">${esc(t(only(s) === "home" ? "where.home.hint" : "where.home.get"))}</p>
     <a class="btn" href="https://emkay.ai/home" target="_blank" rel="noopener">${esc(t("where.home.more"))}</a></div>`;
   return `<div class="dget"><a class="btn primary" href="${APP}?install=${encodeURIComponent(s.package)}" data-get>${esc(t("get"))}</a>
     <p class="hint">${esc(t("install.hint"))}</p></div>`;
@@ -486,7 +499,7 @@ function openDetail(s) {
     ${detailGet(s)}
     ${devBox(s)}
     ${askLine(s)}`;
-  $("detail").showModal();
+  if (!$("detail").open) $("detail").showModal();
   const url = new URL(location);
   url.searchParams.set("skill", s.package);
   history.replaceState(null, "", url);
@@ -500,5 +513,17 @@ $("detail").addEventListener("close", () => {
 
 applyTexts();
 render();
+// inside Emkay: ask it what it has, and draw again when it says (after an install too)
+if (IN_EMKAY) {
+  addEventListener("message", (e) => {
+    if (e.origin !== AROUND || !e.data?.emkayHas) return;
+    const has = e.data.emkayHas;
+    emkayHas = { installed: (Array.isArray(has.installed) ? has.installed : []).map(pipName), house: !!has.house };
+    render();
+    const open = new URL(location).searchParams.get("skill");
+    if ($("detail").open && byPackage[open]) openDetail(byPackage[open]);
+  });
+  window.parent.postMessage({ emkayAsk: true }, AROUND);
+}
 const deep = params.get("skill");   // store.emkay.ai/?skill=<package> opens one
 if (deep && byPackage[deep]) openDetail(byPackage[deep]);

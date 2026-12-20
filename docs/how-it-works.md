@@ -116,7 +116,16 @@ and asks first.
   already runs in another tab of that browser, the new tab hands the package
   to it (`BroadcastChannel`) instead of starting a second Emkay.
 
-Either way Emkay opens its control panel searched for that package.
+Either way Emkay shows one page with the store's name, text and examples
+for it, and Install (emkay#396). With a house (an Emkay Home it thinks in,
+or is paired with) it asks here or in the house; a place the store says it
+doesn't belong or doesn't work is greyed out. The tap runs that place's
+control panel installer, which checks first and asks about older versions.
+
+Inside Emkay, the Emkay around the frame also tells the store what it has
+installed and whether it has a house (`emkayHas`, package names only, after
+the store asks with `emkayAsk`): "Get" then says Installed for those, and what
+belongs in the house can be got from the store too.
 
 ## Plugins
 
