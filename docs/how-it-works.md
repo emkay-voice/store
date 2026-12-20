@@ -27,7 +27,7 @@ app.emkay.ai/build.json ──────────────────�
                                                                  OVOS control panel)
 ```
 
-1. **What exists.** [OVOS Klondike Mercantile](https://andlo.github.io/ovos-klondike-mercantile/)
+1. **What exists.** [OVOS Klondike Mercantile](https://emkay.ai/klondike/)
    crawls GitHub for OVOS skills and plugins every night and publishes them in
    one `skills.json`, with names, descriptions and example phrases per
    language, PyPI version, licence and a *tier*. The store only looks at

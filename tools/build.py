@@ -41,7 +41,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 REPO = Path(__file__).resolve().parent.parent
 SITE = REPO / "site"
 
-KLONDIKE = "https://andlo.github.io/ovos-klondike-mercantile/skills.json"
+KLONDIKE = "https://emkay.ai/klondike/skills.json"
 EMKAY = "https://app.emkay.ai/build.json"
 #: what Emkay Home comes with: the skills.list it seeds the house's OVOS with
 #: (emkay-voice/emkay-home#51)

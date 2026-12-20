@@ -5,7 +5,7 @@ OVOS skills you can add to Emkay, by category, in your language, with what
 to say to them.
 
 - **What is in it:** the skills
-  [OVOS Klondike Mercantile](https://andlo.github.io/ovos-klondike-mercantile/)
+  [OVOS Klondike Mercantile](https://emkay.ai/klondike/)
   finds on GitHub and calls *Looks Complete* (a manifest, on PyPI, a release
   or in OpenVoiceOS' own store). Names, descriptions and example phrases are
   shown in the visitor's language when the skill has them.
