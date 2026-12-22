@@ -1239,5 +1239,71 @@
   "version": "0.3.1a1",
   "tested": "2026-12-21",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-bricks": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "kind": "skill",
+  "version": "0.1.0a5",
+  "tested": "2026-12-22",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-build-buddy": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.1.0a1",
+  "tested": "2026-12-22",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-kalaha": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here",
+  "kind": "skill",
+  "version": "0.1.0",
+  "tested": "2026-12-22",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-knockknock": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.1.1a1",
+  "tested": "2026-12-22",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-language-teacher": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.1.0a10",
+  "tested": "2026-12-22",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-light-trails": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here",
+  "kind": "skill",
+  "version": "0.1.0",
+  "tested": "2026-12-22",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-ludo": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here",
+  "kind": "skill",
+  "version": "0.1.3",
+  "tested": "2026-12-22",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "markovonnx": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "transformer",
+  "version": "1.0.2a3",
+  "tested": "2026-12-22",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
