@@ -135,6 +135,13 @@ sel.innerHTML = build.langs.map((l) => `<option value="${l}">${esc(texts[l]?.["l
 sel.value = lang;
 sel.onchange = () => { lang = sel.value; localStorage.setItem("emkay-store-lang", lang); applyTexts(); render(); };
 
+// ------------------------------------------------------------ around this frame
+/** What the Emkay around this frame has (#21): the packages installed in it, and whether it has a house to install
+ * in – told by that Emkay (its app.js storeTold), package names only. null outside Emkay, or until it says.
+ * An Emkay Home shows the store too (its house page) and says what `fits` it: the packages that install there
+ * without changing what the house has. Only those are shown then, and there is no other place to choose. */
+let emkayHas = null;
+
 // ------------------------------------------------------------ filters
 const params = new URLSearchParams(location.search);
 const state = { q: params.get("q") || "", cat: params.get("category") || "", mylang: false,
@@ -145,6 +152,7 @@ $("q").oninput = () => { state.q = $("q").value; render(); };
 $("mylang").onchange = () => { state.mylang = $("mylang").checked; render(); };
 
 const visible = () => skills.filter((s) => (!state.mylang || speaksMine(s))
+  && (!emkayHas?.fits || emkayHas.fits.has(pipName(s.package)) || installedHere(s))
   && (!state.place || (s.where || []).includes(state.place)));
 /** The place chosen at the top: which test's verdict a skill shows. */
 for (const b of document.querySelectorAll("#place [data-place]")) {
@@ -313,9 +321,6 @@ function tags(s, onCard = false) {
   return out.join("");
 }
 
-/** What the Emkay around this frame has (#21): the packages installed in it, and whether it has a house to install
- * in – told by that Emkay (its app.js storeTold), package names only. null outside Emkay, or until it says. */
-let emkayHas = null;
 const pipName = (p) => String(p || "").toLowerCase().replace(/[-_.]+/g, "-");
 const installedHere = (s) => !!emkayHas?.installed.includes(pipName(s.package));
 /** Emkay installs it in its house itself (it asks here or in the house): what belongs in the house gets Get too. */
@@ -323,7 +328,8 @@ const intoHouse = (s) => !!emkayHas?.house && (s.where || []).includes("home");
 
 /** The "Get" button as in an app store: a pill; included skills say so. */
 function getButton(s) {
-  if (statusOf(s) === "builtin") return `<span class="pill done">${esc(builtinText(s, true))}</span>`;
+  // a house says itself what it has: one set up a while ago doesn't have everything that comes with a new one
+  if (statusOf(s) === "builtin" && !emkayHas?.fits) return `<span class="pill done">${esc(builtinText(s, true))}</span>`;
   if (installedHere(s)) return `<span class="pill done">${esc(t("installed"))}</span>`;
   // installed from the house's control panel, not into this browser: the
   // pill opens the skill's page, which says how
@@ -414,12 +420,12 @@ function askLine(s) {
 /** Get on a skill's page: one big button at the end, after you have read what
  * the skill does, with the line saying what it does right under it. */
 function detailGet(s) {
-  if (statusOf(s) === "builtin") return `<div class="dget"><span class="pill done">${esc(builtinText(s, true))}</span></div>`;
+  if (statusOf(s) === "builtin" && !emkayHas?.fits) return `<div class="dget"><span class="pill done">${esc(builtinText(s, true))}</span></div>`;
   if (installedHere(s)) return `<div class="dget"><span class="pill done">${esc(t("installed"))}</span></div>`;
   if (forHome(s) && !intoHouse(s)) return `<div class="dget"><p class="hint">${esc(t(only(s) === "home" ? "where.home.hint" : "where.home.get"))}</p>
     <a class="btn" href="https://emkay.ai/home" target="_blank" rel="noopener">${esc(t("where.home.more"))}</a></div>`;
   return `<div class="dget"><a class="btn primary" href="${APP}?install=${encodeURIComponent(s.package)}" data-get>${esc(t("get"))}</a>
-    <p class="hint">${esc(t("install.hint"))}</p></div>`;
+    ${emkayHas?.fits ? "" : `<p class="hint">${esc(t("install.hint"))}</p>`}</div>`;
 }
 
 // ------------------------------------------------------------ pages
@@ -518,7 +524,11 @@ if (IN_EMKAY) {
   addEventListener("message", (e) => {
     if (e.origin !== AROUND || !e.data?.emkayHas) return;
     const has = e.data.emkayHas;
-    emkayHas = { installed: (Array.isArray(has.installed) ? has.installed : []).map(pipName), house: !!has.house };
+    emkayHas = { installed: (Array.isArray(has.installed) ? has.installed : []).map(pipName), house: !!has.house,
+      fits: Array.isArray(has.fits) ? new Set(has.fits.map(pipName)) : null };
+    $("place").hidden = !!emkayHas.fits;
+    document.querySelector(".tagline").hidden = !!emkayHas.fits;   // it speaks of the assistant in your browser
+    if (emkayHas.fits) state.place = "home";
     render();
     const open = new URL(location).searchParams.get("skill");
     if ($("detail").open && byPackage[open]) openDetail(byPackage[open]);
