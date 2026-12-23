@@ -1305,5 +1305,70 @@
   "version": "1.0.2a3",
   "tested": "2026-12-22",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-icanhazdadjokes": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.27.0a1",
+  "tested": "2026-12-23",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-pyradios": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here",
+  "kind": "skill",
+  "version": "0.1.7a1",
+  "tested": "2026-12-23",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-news": {
+  "status": "broken",
+  "reason": "installs, but does not load: no skill appeared",
+  "kind": "skill",
+  "version": "0.4.10a4",
+  "tested": "2026-12-23",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-youtube-music": {
+  "status": "broken",
+  "reason": "installs, but does not load: no skill appeared",
+  "kind": "skill",
+  "version": "0.1.10a3",
+  "tested": "2026-12-23",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-inside-voice": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.1.1",
+  "tested": "2026-12-23",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-math-teacher": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.1.0a57",
+  "tested": "2026-12-23",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-mill": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here",
+  "kind": "skill",
+  "version": "0.1.0",
+  "tested": "2026-12-23",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-music-teacher": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "kind": "skill",
+  "version": "0.2.1",
+  "tested": "2026-12-23",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
