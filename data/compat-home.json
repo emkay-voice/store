@@ -1370,5 +1370,76 @@
   "version": "0.2.1",
   "tested": "2026-12-23",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos_stt_plugin_server": {
+  "status": "works",
+  "reason": "",
+  "note": "runs; not tried on real speech",
+  "kind": "stt",
+  "version": "0.1.6a1",
+  "tested": "2026-12-24",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-my-devices": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.1.2",
+  "tested": "2026-12-24",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos_adapt_parser": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "pipeline",
+  "version": "1.6.11a1",
+  "tested": "2026-12-24",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-assist-pipeline-plugin": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "pipeline",
+  "version": "0.1.1",
+  "tested": "2026-12-24",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-audio-transformer-plugin-autovolume": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "transformer",
+  "version": "0.1.3",
+  "tested": "2026-12-24",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-audio-transformer-plugin-noise-level": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "transformer",
+  "version": "0.1.0",
+  "tested": "2026-12-24",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-audio-transformer-plugin-overheard-manners": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "transformer",
+  "version": "0.1.1",
+  "tested": "2026-12-24",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-calendar-plugin-caldav": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "calendar",
+  "version": "0.1.0",
+  "tested": "2026-12-24",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
