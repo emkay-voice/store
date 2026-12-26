@@ -1512,5 +1512,77 @@
   "version": "0.0.5a2",
   "tested": "2026-12-25",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-home-plugin-demo": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "home",
+  "version": "0.1.1",
+  "tested": "2026-12-26",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-home-plugin-dirigera": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "home",
+  "version": "0.1.1",
+  "tested": "2026-12-26",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-home-plugin-homeassistant": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "home",
+  "version": "0.1.6",
+  "tested": "2026-12-26",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-home-plugin-homey": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "home",
+  "version": "0.1.0a3",
+  "tested": "2026-12-26",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-home-plugin-hubitat": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "home",
+  "version": "0.1.0a3",
+  "tested": "2026-12-26",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-home-plugin-hue": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "home",
+  "version": "0.1.1",
+  "tested": "2026-12-26",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-home-plugin-ihc": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "home",
+  "version": "0.1.0a2",
+  "tested": "2026-12-26",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-home-plugin-openhab": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "home",
+  "version": "0.1.0a2",
+  "tested": "2026-12-26",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
