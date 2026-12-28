@@ -1508,5 +1508,22 @@
   "kind": "skill",
   "version": "0.1.5",
   "tested": "2026-12-12"
+ },
+ "ovos-skill-radio": {
+  "status": "works",
+  "reason": "",
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a16",
+  "tested": "2026-12-28"
+ },
+ "ovos-skill-tv": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a18",
+  "tested": "2026-12-28"
  }
 }
