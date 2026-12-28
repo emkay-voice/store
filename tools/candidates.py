@@ -53,7 +53,10 @@ PLUGIN_KINDS = {"TTS Plugin": "tts", "STT Plugin": "stt", "Translate Plugin": "t
                 "PHAL Plugin": "phal",
                 # ovos-skill-adventure's adventures (entry point ovos.adventure):
                 # data for that skill, only loaded; they need it installed
-                "Adventure Plugin": "adventure"}
+                "Adventure Plugin": "adventure",
+                # one broadcaster or site for the radio or the television: shown
+                # on their pages (data/categories.json "sources"), only loaded
+                "Radio Source Plugin": "radio_source", "TV Source Plugin": "tv_source"}
 
 
 def kind_of(s):

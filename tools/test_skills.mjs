@@ -187,6 +187,7 @@ const GROUPS = {
   chat: ["opm.solver.chat"], home: ["opm.home"], calendar: ["opm.calendar"],
   panel_page: ["opm.control_panel.page"], phal: ["opm.phal", "opm.phal.admin"],
   adventure: ["ovos.adventure"],
+  radio_source: ["ovos.radio.provider"], tv_source: ["ovos.tv.provider"],
   transformer: ["opm.transformer.audio", "opm.transformer.dialog", "opm.transformer.text",
     "opm.transformer.metadata", "opm.transformer.intent", "opm.transformer.tts",
     "neon.plugin.audio", "neon.plugin.text"],
@@ -195,7 +196,8 @@ const GROUPS = {
 /** Kinds the test only loads: what they do needs a house (home brands), a
  *  calendar to read, the panel restarted or a whole conversation, so "works"
  *  here means their code imports in Emkay without errors. */
-const LOAD_ONLY = ["chat", "home", "calendar", "panel_page", "transformer", "phal", "adventure"];
+const LOAD_ONLY = ["chat", "home", "calendar", "panel_page", "transformer", "phal", "adventure",
+  "radio_source", "tv_source"];
 const loadCheck = async (b, id, c) => {
   const r = await run(b, `from importlib.metadata import distribution
 ep = next(e for e in distribution(${JSON.stringify(c.package)}).entry_points

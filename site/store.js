@@ -151,7 +151,11 @@ $("q").value = state.q;
 $("q").oninput = () => { state.q = $("q").value; render(); };
 $("mylang").onchange = () => { state.mylang = $("mylang").checked; render(); };
 
+/** A source for the radio or the television (Danmarks Radio, the Internet Archive ...): nothing on its own, so it is on their
+ * pages (sourceList) and in a search, not between the skills. */
+const isSource = (s) => /_source$/.test(s.kind || "");
 const visible = () => skills.filter((s) => (!state.mylang || speaksMine(s))
+  && (state.q || !isSource(s))
   && (!emkayHas?.fits || emkayHas.fits.has(pipName(s.package)) || installedHere(s))
   && (!state.place || (s.where || []).includes(state.place)));
 /** The place chosen at the top: which test's verdict a skill shows. */
@@ -223,6 +227,8 @@ const GLYPHS = {
   phal: '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
   panel_page: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h4M7 16h7M15 13h2"/>',
   chat: '<path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/>',
+  radio_source: '<circle cx="12" cy="12" r="2"/><path d="M8 16a5.5 5.5 0 0 1 0-8M16 8a5.5 5.5 0 0 1 0 8M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14"/>',
+  tv_source: '<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 3l4 4 4-4"/>',
   adventure: '<path d="M4 5c3-1 5-1 8 1 3-2 5-2 8-1v14c-3-1-5-1-8 1-3-2-5-2-8-1z"/><path d="M12 6v14"/>',
   // anything else
   skill: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
@@ -480,6 +486,18 @@ function hasList(s) {
     `<li><span aria-hidden="true">${i}</span> ${esc(t(k))}</li>`).join("")}</ul>`;
 }
 
+/** On the radio's and the television's pages: where the stations, channels and programmes come from, each to get. On a source's
+ * own page: what it is a source for. */
+function sourceList(s) {
+  if (isSource(s)) {
+    const hub = skills.find((x) => x.sources === s.kind && x.kind === "skill") || skills.find((x) => x.sources === s.kind);
+    return hub ? `<h4>${esc(t("source_for"))}</h4>${tile(hub)}` : "";
+  }
+  const all = s.sources ? skills.filter((x) => x.kind === s.sources && (!state.place || (x.where || []).includes(state.place))) : [];
+  all.sort((a, b) => local(a).name.localeCompare(local(b).name, lang));
+  return all.length ? `<h4>${esc(t("sources"))}</h4><p class="hint">${esc(t("sources.hint"))}</p>${all.map(tile).join("")}` : "";
+}
+
 // ------------------------------------------------------------ detail
 function openDetail(s) {
   const tx = local(s);
@@ -498,6 +516,7 @@ function openDetail(s) {
     ${s.hardware ? `<p class="note">${esc(t("needs_hardware.hint"))}</p>` : ""}
     ${only(s) === "emkay" ? `<p class="note">${esc(t("where.emkay.hint"))}</p>` : ""}
     ${examples ? `<h4>${esc(t("examples"))}</h4><ul class="say">${examples}</ul>` : ""}
+    ${sourceList(s)}
     ${hasList(s)}
     ${langs ? `<h4>${esc(t("languages"))}</h4><p class="meta">${esc(langs)}</p>` : ""}
     <p class="meta">${esc(s.package)} ${esc(s.version || "")}${s.license ? ` · ${esc(s.license)}` : ""}${s.updated ? ` · ${esc(s.updated)}` : ""}
@@ -505,6 +524,11 @@ function openDetail(s) {
     ${detailGet(s)}
     ${devBox(s)}
     ${askLine(s)}`;
+  for (const el of $("detail-body").querySelectorAll("[data-p]")) {
+    const open = (e) => { if (!e.target.closest("[data-get]")) { openDetail(byPackage[el.dataset.p]); $("detail").scrollTop = 0; } };
+    el.onclick = open;
+    el.onkeydown = (e) => { if (e.key === "Enter") open(e); };
+  }
   if (!$("detail").open) $("detail").showModal();
   const url = new URL(location);
   url.searchParams.set("skill", s.package);

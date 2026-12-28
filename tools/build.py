@@ -60,7 +60,8 @@ PLUGIN_CATEGORIES = {"tts": "voices", "stt": "listening", "translate": "language
                      "media_provider": "music", "chat": "answers", "home": "home",
                      "calendar": "productivity", "transformer": "helpers", "panel_page": "panel",
                      "wake_word": "listening", "vad": "listening", "microphone": "listening",
-                     "phal": "device", "adventure": "fun"}
+                     "phal": "device", "adventure": "fun",
+                     "radio_source": "music", "tv_source": "music"}
 
 
 def load(source: str):
@@ -272,6 +273,7 @@ def main():
     names = {norm(k): v for k, v in rules.get("names", {}).items()}
     descriptions = {norm(k): v for k, v in rules.get("descriptions", {}).items()}
     notes = {norm(k): v for k, v in rules.get("notes", {}).items()}
+    sources = {norm(p): kind for kind, hubs in rules.get("sources", {}).items() for p in hubs if not kind.startswith("_")}
     feat_rules = json.loads((REPO / "data/featured.json").read_text())
     where = where_rules()
 
@@ -327,6 +329,9 @@ def main():
             # a note on the skill's page: a key of the store's own texts
             # (locale/), from data/categories.json "notes"
             "note": notes.get(key, ""),
+            # the kind of plugin that gives it something to show or play: its
+            # page lists them (data/categories.json "sources")
+            "sources": sources.get(key, ""),
             "texts": texts_for(s, names, descriptions),
             "languages": sorted({l.lower() for l in s.get("languages") or []}),
             "icon": s.get("icon") if (s.get("icon") or "").startswith("https://") else None,
