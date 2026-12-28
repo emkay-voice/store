@@ -434,12 +434,10 @@ async function testOne(c) {
     }
     log("  booted");
     await b.js(`document.getElementById("start").click(); navigator.serviceWorker.ready.then(() => true)`);
-    await b.js(`document.getElementById("menu-panel").click(); true`);
-    const doc = `document.getElementById("panel-frame").contentDocument`;
-    await b.until(`${doc}?.readyState === "complete" && ${doc}.title`, 120, "settings panel");
-    const w = `document.getElementById("panel-frame").contentWindow`;
+    // the control panel's API, asked from Emkay's own page: the settings are drawn on the screen, not in a frame
+    await b.until(`fetch("panel/api/status").then((r) => r.ok && (r.headers.get("content-type") || "").includes("json")).catch(() => false)`, 120, "the control panel");
     const api = async (method, path, body) => {
-      const r = await b.js(`${w}.fetch("${path}", {method: "${method}",
+      const r = await b.js(`fetch("panel${path}", {method: "${method}",
         headers: {"content-type": "application/json"}${body ? `, body: JSON.stringify(${JSON.stringify(body)})` : ""}})
         .then(async (r) => ({status: r.status, body: await r.text()}))
         .catch((e) => ({status: 0, body: "the request failed: " + e.message}))`);
