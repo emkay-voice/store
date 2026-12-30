@@ -1796,5 +1796,76 @@
   "version": "0.1.0a1",
   "tested": "2026-12-29",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-radio-provider-err": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "radio_source",
+  "version": "0.1.0a1",
+  "tested": "2026-12-30",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-radio-provider-freie-radios": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "radio_source",
+  "version": "0.1.0a3",
+  "tested": "2026-12-30",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-radio-provider-freeview": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "radio_source",
+  "version": "0.1.0a4",
+  "tested": "2026-12-30",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-radio-provider-kexp": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "radio_source",
+  "version": "0.1.0a3",
+  "tested": "2026-12-30",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-skill-my-music": {
+  "status": "works",
+  "reason": "",
+  "kind": "skill",
+  "version": "0.1.0a1",
+  "tested": "2026-12-30",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-media-provider-radio": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "media_provider",
+  "version": "0.1.0a8",
+  "tested": "2026-12-30",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-media-provider-tv": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "media_provider",
+  "version": "0.1.0a4",
+  "tested": "2026-12-30",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-phal-plugin-ha-link": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "phal",
+  "version": "0.1.5",
+  "tested": "2026-12-30",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
