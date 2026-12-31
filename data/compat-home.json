@@ -1867,5 +1867,70 @@
   "version": "0.1.5",
   "tested": "2026-12-30",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-tts-plugin-coqui": {
+  "status": "broken",
+  "reason": "does not install: error: No solution found when resolving dependencies",
+  "kind": "tts",
+  "version": "0.8.2",
+  "tested": "2026-12-31",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "phoonnx": {
+  "status": "broken",
+  "reason": "installs, but registers no tts plugin",
+  "kind": "tts",
+  "version": "15.6.1a3",
+  "tested": "2026-12-31",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "jurebes": {
+  "status": "broken",
+  "reason": "does not work here: ImportError: cannot import name 'PassiveAggressiveClassifier' from 'sklearn.linear_model' (/home/ovos/.venv/lib/python3.13/site-packages/sklearn/linear_model/__init__.py)",
+  "kind": "pipeline",
+  "version": "0.4.2a2",
+  "tested": "2026-12-31",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "kiwix-mcp": {
+  "status": "broken",
+  "reason": "installs, but does not load: no skill appeared",
+  "kind": "skill",
+  "version": "1.6.0",
+  "tested": "2026-12-31",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-tts-plugin-larynx-server": {
+  "status": "broken",
+  "reason": "does not install: error: No solution found when resolving dependencies",
+  "kind": "tts",
+  "version": "0.2.1",
+  "tested": "2026-12-31",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-skill-stock": {
+  "status": "broken",
+  "reason": "does not install: error: Failed to build `pendulum==2.1.2`",
+  "kind": "skill",
+  "version": "3.0.0",
+  "tested": "2026-12-31",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "simple_NER": {
+  "status": "broken",
+  "reason": "does not install: error: Failed to build `fann2==1.0.7`",
+  "kind": "transformer",
+  "version": "0.9.5a1",
+  "tested": "2026-12-31",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ahocorasick-ner": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "transformer",
+  "version": "0.3.2a7",
+  "tested": "2026-12-31",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
