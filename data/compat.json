@@ -1665,5 +1665,71 @@
   "kind": "adventure",
   "version": "0.1.1",
   "tested": "2026-12-30"
+ },
+ "neon-tts-plugin-coqui": {
+  "status": "broken",
+  "reason": "does not install: ERROR: torch!=1.13.0,<2.4.0,>=1.9.0 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "tts",
+  "version": "0.8.2",
+  "tested": "2026-12-31"
+ },
+ "simple_NER": {
+  "status": "works",
+  "reason": "the settings panel does not install this kind of plugin yet",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "panel": false,
+  "kind": "transformer",
+  "version": "0.9.5a1",
+  "tested": "2026-12-31"
+ },
+ "phoonnx": {
+  "status": "broken",
+  "reason": "does not install: ERROR: rjieba>=0.2.2 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "tts",
+  "version": "15.4.0a2",
+  "tested": "2026-12-31"
+ },
+ "jurebes": {
+  "status": "broken",
+  "reason": "does not install: ERROR: scikit-learn>=1.9 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "pipeline",
+  "version": "0.4.2a2",
+  "tested": "2026-12-31"
+ },
+ "kiwix-mcp": {
+  "status": "broken",
+  "reason": "does not install: ERROR: rpds-py>=0.7.0 has no pure-Python wheel (only source or compiled builds), so it cannot be installed in the browser; the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "skill",
+  "version": "1.6.0",
+  "tested": "2026-12-31"
+ },
+ "neon-tts-plugin-larynx-server": {
+  "status": "broken",
+  "reason": "does not install: ERROR: No matching distribution found for ovos-plugin-manager>=0.0.12,~=0.0; the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "tts",
+  "version": "0.2.1",
+  "tested": "2026-12-31"
+ },
+ "neon-skill-stock": {
+  "status": "broken",
+  "reason": "does not install: ERROR: No matching distribution found for ovos-bus-client>=0.0.3,~=0.0; the settings panel does not install this kind of plugin yet",
+  "panel": false,
+  "kind": "skill",
+  "version": "3.0.0",
+  "tested": "2026-12-31"
+ },
+ "nebulento": {
+  "status": "works",
+  "reason": "the settings panel does not install this kind of plugin yet",
+  "note": "placed as ovos-nebulento-hierarchical-pipeline-plugin-high, ovos-nebulento-hierarchical-pipeline-plugin-medium, ovos-nebulento-hierarchical-pipeline-plugin-low; Emkay still answers; it has no examples of its own",
+  "panel": false,
+  "kind": "pipeline",
+  "version": "0.10.8a2",
+  "tested": "2026-12-31"
  }
 }

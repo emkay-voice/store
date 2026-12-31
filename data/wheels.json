@@ -28,7 +28,11 @@
   "ggwave<1.0.0,>=0.4.2",
   "torchaudio>=2.1.0",
   "pywikihow>=0.5.7",
-  "ovos-tts-plugin-kokoro"
+  "ovos-tts-plugin-kokoro",
+  "torch!=1.13.0,<2.4.0,>=1.9.0",
+  "rjieba>=0.2.2",
+  "scikit-learn>=1.9",
+  "rpds-py>=0.7.0"
  ],
  "not_pure": {
   "faiss-cpu": "does not build: ['ERROR: Failed to build one or more wheels']",
