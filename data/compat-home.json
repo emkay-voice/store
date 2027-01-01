@@ -1932,5 +1932,69 @@
   "version": "0.3.2a7",
   "tested": "2026-12-31",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-lang-plugin-libretranslate": {
+  "status": "broken",
+  "reason": "installs, but registers no lang_detect plugin",
+  "kind": "lang_detect",
+  "version": "0.2.1",
+  "tested": "2027-01-01",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-skill-date_time": {
+  "status": "broken",
+  "reason": "does not install: error: No solution found when resolving dependencies",
+  "kind": "skill",
+  "version": "2.0.0",
+  "tested": "2027-01-01",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-skill-fallback_wolfram_alpha": {
+  "status": "broken",
+  "reason": "does not install: error: No solution found when resolving dependencies",
+  "kind": "skill",
+  "version": "3.0.1a2",
+  "tested": "2027-01-01",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-skill-personal": {
+  "status": "broken",
+  "reason": "does not install: error: Failed to build `lxml==4.5.2`",
+  "kind": "skill",
+  "version": "2.0.0",
+  "tested": "2027-01-01",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-skill-spelling": {
+  "status": "broken",
+  "reason": "does not install: error: Failed to build `lxml==4.5.2`",
+  "kind": "skill",
+  "version": "1.2.0",
+  "tested": "2027-01-01",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-skill-weather": {
+  "status": "broken",
+  "reason": "does not install: error: No solution found when resolving dependencies",
+  "kind": "skill",
+  "version": "4.0.0",
+  "tested": "2027-01-01",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon-stt-plugin-nemo": {
+  "status": "broken",
+  "reason": "does not install: error: No solution found when resolving dependencies",
+  "kind": "stt",
+  "version": "0.1.1a1",
+  "tested": "2027-01-01",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "neon_transformers": {
+  "status": "broken",
+  "reason": "does not install: error: No solution found when resolving dependencies",
+  "kind": "transformer",
+  "version": "1.0.0",
+  "tested": "2027-01-01",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
