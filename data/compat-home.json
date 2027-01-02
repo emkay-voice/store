@@ -1996,5 +1996,76 @@
   "version": "1.0.0",
   "tested": "2027-01-01",
   "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "skill-news": {
+  "status": "untested",
+  "reason": "loads, but did not answer its own examples here",
+  "kind": "skill",
+  "version": "0.4.3",
+  "tested": "2027-01-02",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "nebulento": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "pipeline",
+  "version": "0.10.8a2",
+  "tested": "2027-01-02",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-kid-friendly-dialog-transformer": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "transformer",
+  "version": "1.1.2",
+  "tested": "2027-01-02",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-media-provider-tunein": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "media_provider",
+  "version": "0.0.1a11",
+  "tested": "2027-01-02",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-ollama-dialog-transformer-plugin": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "transformer",
+  "version": "1.1.3",
+  "tested": "2027-01-02",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos-ww-plugin-precise-onnx": {
+  "status": "works",
+  "reason": "",
+  "note": "listens, and does not wake on silence; not tried on the wake word itself",
+  "kind": "wake_word",
+  "version": "0.1.3a2",
+  "tested": "2027-01-02",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "ovos_tts_transformer_FlashSR": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "transformer",
+  "version": "0.0.3a2",
+  "tested": "2027-01-02",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
+ },
+ "padacioso": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "kind": "pipeline",
+  "version": "2.5.5a4",
+  "tested": "2027-01-02",
+  "ran_on": "x86_64, ovos-docker alpha, GitHub Actions"
  }
 }
