@@ -1795,5 +1795,76 @@
   "kind": "transformer",
   "version": "1.0.0",
   "tested": "2027-01-01"
+ },
+ "ovos-kid-friendly-dialog-transformer": {
+  "status": "works",
+  "reason": "the settings panel does not install this kind of plugin yet",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "panel": false,
+  "kind": "transformer",
+  "version": "1.1.2",
+  "tested": "2027-01-02"
+ },
+ "ovos-ollama-dialog-transformer-plugin": {
+  "status": "works",
+  "reason": "the settings panel does not install this kind of plugin yet",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "panel": false,
+  "kind": "transformer",
+  "version": "1.1.3",
+  "tested": "2027-01-02"
+ },
+ "ovos_tts_transformer_FlashSR": {
+  "status": "works",
+  "reason": "the settings panel does not install this kind of plugin yet",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "panel": false,
+  "kind": "transformer",
+  "version": "0.0.3a2",
+  "tested": "2027-01-02"
+ },
+ "skill-news": {
+  "status": "broken",
+  "reason": "does not install: ERROR: No matching distribution found for ovos-bus-client<2.0.0,>=0.0.9; not in the store's package index (it was broken before)",
+  "panel": false,
+  "kind": "skill",
+  "version": "0.4.3",
+  "tested": "2027-01-02"
+ },
+ "ovos-skill-emkay-out-loud": {
+  "status": "works",
+  "reason": "",
+  "screen": true,
+  "panel": true,
+  "kind": "skill",
+  "version": "0.1.0a2",
+  "tested": "2027-01-02"
+ },
+ "ovos-radio-provider-err": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "panel": true,
+  "kind": "radio_source",
+  "version": "0.1.0a1",
+  "tested": "2027-01-02"
+ },
+ "ovos-radio-provider-freie-radios": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "panel": true,
+  "kind": "radio_source",
+  "version": "0.1.0a3",
+  "tested": "2027-01-02"
+ },
+ "ovos-radio-provider-freeview": {
+  "status": "works",
+  "reason": "",
+  "note": "loads without errors (this kind is only checked for loading)",
+  "panel": true,
+  "kind": "radio_source",
+  "version": "0.1.0a4",
+  "tested": "2027-01-02"
  }
 }
